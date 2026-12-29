@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What differs between dark and light (#148); the light one is in values-notnight. -->
+    <style name="Base.Theme.Tobira" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Default color theme: greys in small lightness steps, cyan toned down for text and lines. -->
+        <item name="themeBar">#1C1D20</item>
+        <item name="themeBarElevated">#25262A</item>
+        <item name="themeSheet">#202124</item>
+        <item name="themeInput">#26272B</item>
+        <item name="themeTabActive">#2A2B2F</item>
+        <item name="themeHighlight">#3A3C41</item>
+        <item name="themeAccent">#4FB4D6</item>
+        <item name="themeAccentSurface">#244FB4D6</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.Tobira" parent="Base.Theme.Tobira">
+        <item name="colorPrimary">?attr/themeAccent</item>
+        <item name="colorOnPrimary">@color/bg_canvas</item>
+        <item name="colorSurface">?attr/themeBar</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">?attr/themeBarElevated</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="android:windowBackground">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">?attr/themeBar</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Tobira.BottomSheet</item>
+    </style>
+
+    <!-- The window of the ≡ menu (#173): all of the screen, with nothing of its own to see. -->
+    <style name="ThemeOverlay.Tobira.FloatingMenu" parent="">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+
+    <style name="ThemeOverlay.Tobira.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Tobira.BottomSheet</item>
+        <item name="android:navigationBarColor">?attr/themeSheet</item>
+        <item name="android:windowIsFloating">false</item>
+    </style>
+
+    <style name="Widget.Tobira.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/themeSheet</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Tobira.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Tobira.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+</resources>

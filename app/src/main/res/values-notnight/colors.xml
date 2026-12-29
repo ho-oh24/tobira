@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The light counterparts of values/colors.xml (#148); ColorThemeContrastTest checks both. -->
+    <color name="bg_canvas">#F4F5F7</color>
+
+    <color name="border_subtle">#D0D3D8</color>
+    <color name="border_input">#B9BDC4</color>
+
+    <color name="text_strong">#1C1D21</color>
+    <color name="text_primary">#2C2E33</color>
+    <color name="text_secondary">#53565D</color>
+    <color name="text_muted">#74777E</color>
+
+    <color name="accent_private">#6B4BAA</color>
+    <color name="bg_private">#E2D8F6</color>
+    <color name="bg_private_active">#CDBDEC</color>
+    <color name="border_private">#9A83CB</color>
+
+    <color name="state_danger">#B23434</color>
+    <color name="state_ripple">#1F2C2E33</color>
+    <color name="state_ripple_neutral">#1F2C2E33</color>
+    <color name="scrim_address_bar">#66101113</color>
+    <color name="scrim_pie_menu">#40101113</color>
+</resources>

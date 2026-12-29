@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette follows ui-style.md (2026-12-19): muted dark greys, no pure white/black,
+         contrast ratios measured against the default bar (surfaceApp #1c1d20).
+         These are the dark ones; values-notnight has the light ones (#148).
+         Bars, sheets and accents change with the color theme (#106): see attrs.xml and themes.xml. -->
+
+    <!-- Page background, the same in every color theme -->
+    <color name="bg_canvas">#17181A</color>
+
+    <!-- Borders & dividers (1.4–2 : 1) -->
+    <color name="border_subtle">#3A3C41</color>
+    <color name="border_input">#4A4C52</color>
+
+    <!-- Foreground / text -->
+    <color name="text_strong">#D6D8DC</color>     <!-- 11.8 : 1, headings / selected -->
+    <color name="text_primary">#C9CBD0</color>    <!-- 10.4 : 1, body -->
+    <color name="text_secondary">#9C9EA5</color>  <!-- 6.3 : 1, meta info only -->
+    <color name="text_muted">#7C7E85</color>      <!-- 4.2 : 1, disabled / decoration -->
+
+    <!-- Private tabs (#88): a muted violet, told apart from the greys at a glance -->
+    <color name="accent_private">#B39DDB</color>
+    <color name="bg_private">#2A2438</color>
+    <color name="bg_private_active">#3D3354</color>
+    <color name="border_private">#6A5A94</color>
+
+    <!-- Semantic states -->
+    <color name="state_danger">#D46A6A</color>
+    <color name="state_ripple">#1FC9CBD0</color>
+    <color name="state_ripple_neutral">#1FC9CBD0</color>
+    <color name="scrim_address_bar">#B3101113</color>
+    <color name="scrim_pie_menu">#66101113</color>
+    <color name="fullscreen_bg">#151618</color>
+
+    <!-- PDF viewer (#116): the paper, and text on it -->
+    <color name="pdf_page">#FFFFFF</color>
+    <color name="pdf_page_message">#5F6167</color>
+
+    <!-- On top of pictures and pages, whose colors are not the app's: the same in light and dark -->
+    <color name="text_on_picture">#D6D8DC</color>
+    <color name="shadow_on_picture">#17181A</color>
+    <color name="scrim_on_picture">#B3101113</color>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colors that differ between color themes (#106). Base.Theme.Tobira holds the default ones and
+         color_themes.xml the others; ColorThemeContrastTest checks that all of them stay readable. -->
+    <attr name="themeBar" format="color" />
+    <attr name="themeBarElevated" format="color" />
+    <attr name="themeSheet" format="color" />
+    <attr name="themeInput" format="color" />
+    <attr name="themeTabActive" format="color" />
+    <attr name="themeHighlight" format="color" />
+    <!-- Only where state would otherwise be unclear. -->
+    <attr name="themeAccent" format="color" />
+    <attr name="themeAccentSurface" format="color" />
+</resources>

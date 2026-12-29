@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placed in code: over the page area, so the tab bar below stays visible and usable (#78), or over
+     both to make room for the cards (#103). A card may be swiped out of the sheet. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:visibility="gone">
+
+    <View
+        android:id="@+id/tabListScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim_address_bar"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/tabListPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tab_list_sheet"
+        android:clickable="true"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/tab_sheet_padding_bottom"
+        app:layout_behavior="io.github.hooh24.tobira.ui.TabSheetBehavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tab_sheet_header_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:id="@+id/txtSheetTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Switches between the cards and the list; shows the one it switches to (#103). -->
+            <ImageButton
+                android:id="@+id/btnSheetMode"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_icon_ripple"
+                android:contentDescription="@string/cd_tab_list_rows"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_view_list"
+                app:tint="@color/text_primary" />
+
+            <ImageButton
+                android:id="@+id/btnSheetNewTab"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_icon_ripple"
+                android:contentDescription="@string/cd_new_tab"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_add"
+                android:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tab_sheet_divider_height"
+            android:background="@color/border_subtle" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tabListRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="ifContentScrolls" />
+
+        <!-- Not a nested scroller, so a swipe down next to the cards moves the sheet (#76). The side
+             padding is set in code. -->
+        <io.github.hooh24.tobira.ui.TabStripRecyclerView
+            android:id="@+id/tabStripRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="ifContentScrolls"
+            android:paddingTop="@dimen/tab_strip_padding_top"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Holds the offer to reopen a closed tab while the list is on the screen (#155). -->
+    <FrameLayout
+        android:id="@+id/tabListBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:clipChildren="false"
+        android:elevation="6dp"
+        android:outlineProvider="none" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

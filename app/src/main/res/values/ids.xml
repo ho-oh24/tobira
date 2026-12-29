@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="action_search_selection" type="id" />
+    <item name="action_next_search_engine" type="id" />
+    <item name="action_previous_search_engine" type="id" />
+</resources>

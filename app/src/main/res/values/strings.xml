@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">tobira</string>
+
+    <string name="url_hint">Search or type URL</string>
+    <string name="find_in_page_hint">Find in page</string>
+    <string name="new_tab_title">New tab</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_new_tab">New tab</string>
+    <string name="cd_tab_list">Tab list</string>
+    <string name="cd_tab_list_cards">Card view</string>
+    <string name="cd_tab_list_rows">List view</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_close_tab">Close tab</string>
+    <string name="cd_forward">Forward</string>
+    <string name="cd_reload">Reload</string>
+    <string name="cd_stop">Stop loading</string>
+    <string name="cd_bookmark_toggle">Add or remove bookmark</string>
+    <string name="cd_bookmark_actions">Bookmark actions</string>
+    <string name="cd_quick_access_toggle">Add to or remove from quick access</string>
+    <string name="cd_delete_history">Delete from history</string>
+    <string name="cd_clear_history">Delete all history</string>
+    <string name="cd_download_cancel">Cancel download</string>
+    <string name="cd_download_actions">Options</string>
+    <string name="cd_dismiss_restore">Close</string>
+    <string name="cd_fill_suggestion">Put in address bar</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_set_default_engine">Set as default</string>
+    <string name="cd_reset_menu_layout">Reset to default layout</string>
+    <string name="cd_qr_scan">Scan QR code</string>
+    <string name="cd_home">Home</string>
+    <string name="cd_site_info">Site information</string>
+    <string name="cd_search_engine">Search engine</string>
+    <string name="cd_next_search_engine">Next search engine</string>
+    <string name="cd_previous_search_engine">Previous search engine</string>
+    <string name="cd_find_previous">Previous match</string>
+    <string name="cd_find_next">Next match</string>
+    <string name="cd_find_close">Close find bar</string>
+
+    <!-- Address bar long-press menu (#34) -->
+    <string name="address_menu_copy">Copy</string>
+    <string name="address_menu_paste">Paste</string>
+    <string name="pie_paste_and_go">Paste, go</string>
+    <string name="address_menu_paste_and_go">Paste and go</string>
+
+    <!-- Site info dialog (#35) -->
+    <string name="site_info_secure">Connection is secure</string>
+    <string name="site_info_insecure">Connection is not secure. Others might be able to see the information you enter.</string>
+    <string name="site_info_issued_to">Issued to: %1$s</string>
+    <string name="site_info_issued_by">Issued by: %1$s</string>
+    <string name="site_info_validity">Valid: %1$s – %2$s</string>
+
+    <!-- Menu items (pages of 2 x 5 icon tiles) -->
+    <string name="menu_forward">Forward</string>
+    <string name="menu_reload">Reload</string>
+    <string name="menu_stop">Stop</string>
+    <string name="menu_bookmark_add">Add bookmark</string>
+    <string name="menu_bookmark_remove">Unbookmark</string>
+    <string name="menu_quick_access">Quick access</string>
+    <string name="menu_find_in_page">Find in page</string>
+    <string name="menu_bookmark_list">Bookmarks</string>
+    <string name="menu_history">History</string>
+    <string name="menu_downloads">Downloads</string>
+    <string name="menu_recently_closed">Closed tabs</string>
+    <string name="cd_recently_closed">Recently closed tabs</string>
+    <string name="menu_private_tab">Private tab</string>
+    <string name="cd_private_tab">Open private tab</string>
+    <string name="menu_night_mode">Night mode</string>
+    <string name="menu_display_mode">Light/dark</string>
+    <string name="menu_desktop_mode">Desktop site</string>
+    <string name="menu_text_zoom">Text size</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_add_to_home">Add to home</string>
+    <string name="menu_open_external_browser">Open with</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_ad_block">Ad blocking</string>
+    <string name="cd_ad_block_toggle">Turn ad blocking on or off for this site</string>
+    <string name="toast_ad_block_site_on">Ad blocking on</string>
+    <string name="toast_ad_block_site_off">Ad blocking off</string>
+
+    <!-- Rearranging the menu (#120) -->
+    <string name="menu_edit_title">Edit menu</string>
+    <string name="menu_edit_add_title">Add to menu</string>
+    <string name="menu_edit_reset_title">Reset to default layout?</string>
+    <string name="cd_menu_edit_remove">Remove %1$s</string>
+    <string name="cd_menu_edit_add">Add %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_empty">No matching settings</string>
+    <string name="settings_group_display">Display</string>
+    <string name="settings_group_controls">Controls</string>
+    <string name="settings_group_search">Search</string>
+    <string name="settings_group_sites">Sites</string>
+    <string name="settings_group_data">Data</string>
+    <string name="settings_group_extensions">Integrations</string>
+    <string name="settings_bars">Tab bar and address bar</string>
+    <string name="settings_group_tab_bar">Tab bar</string>
+    <string name="settings_group_address_bar">Address bar</string>
+    <string name="settings_group_both_bars">Both bars</string>
+    <string name="settings_search_engines">Search engines</string>
+    <string name="settings_home">Home screen</string>
+    <string name="home_background">Choose background image</string>
+    <string name="home_background_remove">Remove background image</string>
+    <string name="home_background_dim">Dimming</string>
+    <string name="home_show_logo">Logo</string>
+    <string name="home_show_search_box">Search box</string>
+    <string name="home_show_quick_access">Quick access</string>
+    <string name="settings_pie_menu">Pie menu</string>
+    <string name="pie_context_link">Link</string>
+    <string name="pie_context_image">Image</string>
+    <string name="pie_context_image_link">Linked image</string>
+    <string name="pie_context_split">Split view</string>
+    <string name="pie_context_address_bar">Address bar</string>
+    <string name="settings_display_mode">Light or dark theme</string>
+    <string name="display_mode_dark">Dark (default)</string>
+    <string name="display_mode_light">Light</string>
+    <string name="display_mode_system">Same as device</string>
+    <string name="settings_tab_width">Tab width</string>
+    <string name="tab_width_icon_only">Icon only</string>
+    <string name="tab_width_dp">%1$d dp</string>
+    <string name="tab_width_reset">Reset to default</string>
+    <string name="settings_home_button">Home button</string>
+    <string name="settings_home_button_note">When off, the quick access pie menu that opens from it is gone too</string>
+    <string name="settings_confirm_downloads">Ask before downloading</string>
+    <string name="settings_color_theme">Color theme</string>
+    <string name="color_theme_gray">Gray (default)</string>
+    <string name="color_theme_blue">Blue</string>
+    <string name="color_theme_green">Green</string>
+    <string name="color_theme_brown">Brown</string>
+    <string name="color_theme_rose">Rose</string>
+    <string name="settings_tab_bar_portrait">Tab bar position in portrait</string>
+    <string name="settings_tab_bar_landscape">Tab bar position in landscape</string>
+    <string name="tab_bar_bottom">Bottom</string>
+    <string name="tab_bar_top">Top</string>
+    <string name="tab_bar_left">Left</string>
+    <string name="tab_bar_right">Right</string>
+    <string name="tab_bar_hidden">Hidden</string>
+    <string name="settings_address_bar_position">Address bar position</string>
+    <string name="settings_hide_bars_on_scroll">Hide bars on scroll</string>
+    <string name="settings_swipe_viewed_order">Swipe tabs in viewed order</string>
+    <string name="settings_swipe_viewed_order_note">Swiping the address bar sideways goes through tabs in the order you last looked at them, not their order in the tab bar</string>
+    <string name="settings_tab_list_button">Tab list button</string>
+    <string name="settings_tab_list_button_note">When off, you can still open the tab list by swiping the tab bar toward the page. Always shown with the tab bar at the left or right, or hidden</string>
+    <string name="settings_background_playback">Background playback</string>
+    <string name="settings_background_playback_note">Keep playing after you leave the app, with controls in the notification</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Use device setting</string>
+    <string name="settings_ad_block">Ad and tracker blocking</string>
+    <string name="settings_search_filter">Hide sites in search results</string>
+    <string name="text_zoom_percent" formatted="false">%d%%</string>
+    <string name="text_zoom_reset" formatted="false">Reset to 100%</string>
+    <string name="text_zoom_sample">Sample text Aa</string>
+    <string name="cd_text_zoom_out">Make text smaller</string>
+    <string name="cd_text_zoom_in">Make text larger</string>
+    <string name="settings_backup">Back up and restore settings</string>
+    <string name="backup_export">Save to file</string>
+    <string name="backup_import">Restore from file</string>
+    <string name="backup_restore_title">Restore settings?</string>
+    <string name="backup_restore_message">Your current settings will be replaced with those in the file.</string>
+    <string name="toast_copied">Copied</string>
+    <string name="toast_backup_saved">Settings saved</string>
+    <plurals name="toast_backup_saved_altered">
+        <item quantity="one">Settings saved. %1$d item was left out or had its login info removed</item>
+        <item quantity="other">Settings saved. %1$d items were left out or had login info removed</item>
+    </plurals>
+    <string name="toast_backup_save_failed">Couldn\'t save settings</string>
+    <string name="toast_backup_restored">Settings restored</string>
+    <string name="toast_backup_restore_failed">Couldn\'t restore. Your settings haven\'t changed</string>
+    <string name="toast_backup_read_failed">Couldn\'t read the file. Your settings haven\'t changed</string>
+    <string name="toast_backup_broken">Not a settings file, or it\'s damaged. Your settings haven\'t changed</string>
+    <string name="toast_backup_too_new">This file is from a newer version of tobira. Your settings haven\'t changed</string>
+    <string name="settings_bookmark_html">Import and export bookmarks</string>
+    <string name="bookmark_html_bar">Bookmarks bar</string>
+    <string name="bookmark_html_import">Import from HTML</string>
+    <string name="bookmark_html_export">Export to HTML</string>
+    <plurals name="toast_bookmark_exported">
+        <item quantity="one">Exported %1$d item</item>
+        <item quantity="other">Exported %1$d items</item>
+    </plurals>
+    <plurals name="toast_bookmark_exported_partly">
+        <item quantity="one">Exported: %1$d. Skipped %2$d item that isn\'t a webpage</item>
+        <item quantity="other">Exported: %1$d. Skipped %2$d items that aren\'t webpages</item>
+    </plurals>
+    <string name="toast_bookmark_export_empty">No bookmarks to export</string>
+    <string name="toast_bookmark_export_failed">Couldn\'t export</string>
+    <string name="bookmark_import_title">Import bookmarks</string>
+    <string name="bookmark_import_reading">Loading…</string>
+    <string name="bookmark_import_select_all">Select all</string>
+    <string name="bookmark_import_no_folder">No folder</string>
+    <string name="bookmark_import_count">%1$d / %2$d</string>
+    <string name="bookmark_import_add">Add %1$d</string>
+    <string name="bookmark_import_left_out">Not shown: %1$d already added or duplicate, %2$d non-webpage</string>
+    <string name="bookmark_import_empty">No bookmarks to import</string>
+    <string name="cd_bookmark_import_select_folder">Select all in %1$s</string>
+    <plurals name="toast_bookmark_import_added">
+        <item quantity="one">Added %1$d bookmark</item>
+        <item quantity="other">Added %1$d bookmarks</item>
+    </plurals>
+    <string name="toast_bookmark_import_too_many">You can have up to %1$d bookmarks. You can add %2$d more</string>
+    <string name="toast_bookmark_import_read_failed">Couldn\'t read the file</string>
+    <string name="toast_bookmark_import_failed">Couldn\'t add bookmarks</string>
+    <string name="settings_clear_browsing_data">Delete browsing data</string>
+    <string name="browsing_data_cookies">Cookies</string>
+    <string name="browsing_data_cache">Cached files</string>
+    <string name="browsing_data_site_data">Site data and permissions</string>
+    <string name="toast_browsing_data_cleared">Data deleted</string>
+    <string name="search_filter_enabled">Hide sites in search results</string>
+    <string name="search_filter_list_title">Subscribed list (%1$s)</string>
+    <string name="ad_block_enabled">Ad blocking</string>
+    <string name="tracker_block_enabled">Tracker blocking</string>
+    <string name="ad_block_update_now">Update now</string>
+    <string name="ad_block_updating">Updating…</string>
+    <string name="ad_block_allowed_sites">Allowed sites</string>
+    <plurals name="ad_block_list_status">
+        <item quantity="one">%1$s rule · %2$s</item>
+        <item quantity="other">%1$s rules · %2$s</item>
+    </plurals>
+    <string name="ad_block_list_never">Not downloaded</string>
+    <string name="ad_block_list_failed">Failed</string>
+    <string name="ad_block_field_url">Filter list URL</string>
+    <string name="toast_ad_block_url_invalid">Invalid URL</string>
+    <string name="toast_ad_block_duplicate">Already added</string>
+    <string name="cd_toggle_list">Turn on or off</string>
+    <string name="engines_empty">None</string>
+    <string name="engine_field_keyword">Keyword</string>
+    <string name="engine_field_name">Name</string>
+    <string name="engine_field_url" formatted="false">URL (%s = search term)</string>
+    <string name="engine_logo_pick">Choose logo image</string>
+    <string name="engine_logo_reset">Use site icon</string>
+    <string name="toast_engine_keyword_invalid">Invalid keyword</string>
+    <string name="toast_engine_keyword_duplicate">Keyword already in use</string>
+    <string name="toast_engine_url_invalid" formatted="false">URL must include %s</string>
+
+    <!-- Site permissions (#86) -->
+    <string name="settings_site_permissions">Site permissions</string>
+    <string name="site_permission_camera">Camera</string>
+    <string name="site_permission_microphone">Microphone</string>
+    <string name="site_permission_location">Location</string>
+    <!-- The same inside a sentence; more than one are joined by the separator. -->
+    <string name="site_permission_camera_inline">camera</string>
+    <string name="site_permission_microphone_inline">microphone</string>
+    <string name="site_permission_location_inline">location</string>
+    <string name="site_permission_separator">" and "</string>
+    <string name="site_permission_title">Allow access to your %1$s?</string>
+    <string name="site_permission_allow">Allow</string>
+    <string name="site_permission_allow_once">Only this time</string>
+    <string name="site_permission_deny">Block</string>
+    <string name="site_permission_status_allowed">Allowed</string>
+    <string name="site_permission_status_blocked">Blocked</string>
+    <string name="site_permission_android_blocked">tobira doesn\'t have permission to use your %1$s. Allow it in Android settings.</string>
+    <string name="site_permission_open_settings">Open settings</string>
+    <string name="site_permission_status">%1$s · %2$s</string>
+    <string name="site_permission_clear_title">Delete all site permissions</string>
+
+    <!-- Suggestions -->
+    <string name="suggest_engine_search">Search with %1$s</string>
+
+    <!-- New Tab Page & Quick Access -->
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_save">Save</string>
+    <string name="action_done">Done</string>
+    <string name="action_close">Close</string>
+    <string name="quick_access_field_title">Title</string>
+    <string name="quick_access_field_url">URL</string>
+    <string name="quick_access_icon_pick">Choose icon image</string>
+    <string name="quick_access_icon_reset">Use letter instead</string>
+
+    <!-- Session restore overlay -->
+    <string name="restore_session_message">Previous tabs (%1$d)</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_search_selection">Search</string>
+    <string name="toast_selection_unavailable">Couldn\'t get the selected text</string>
+    <string name="recently_closed_title">Recently closed tabs</string>
+    <string name="recently_closed_empty">No recently closed tabs</string>
+    <string name="action_clear_all">Clear all</string>
+    <string name="duplicate_tab_message">Open another copy of this tab?</string>
+    <string name="action_open">Open</string>
+    <string name="closed_tab_message">Tab closed: %1$s</string>
+
+    <!-- Private tabs (#88) -->
+    <string name="private_tab_title">Private tab</string>
+    <string name="private_tab_info">History, cookies, and site data from private tabs aren\'t kept. Downloaded files are kept.</string>
+    <string name="closed_private_tab_message">Private tab closed</string>
+    <string name="toast_private_tab_unsupported">Private tabs aren\'t supported by this device\'s WebView</string>
+
+    <!-- Open-in-app overlay (#18) -->
+    <string name="redirect_app_message">Open in %1$s?</string>
+    <string name="redirect_app_message_generic">Open in app?</string>
+    <string name="action_open_app">Open</string>
+
+    <!-- Sheets -->
+    <string name="tabs_sheet_title">Tabs (%1$d)</string>
+    <string name="bookmark_list_title">Bookmarks</string>
+    <string name="bookmark_list_search_hint">Search bookmarks</string>
+    <string name="bookmark_list_empty">None</string>
+    <string name="bookmark_list_no_match">No matches</string>
+    <string name="bookmark_pin">Add to quick access</string>
+    <string name="bookmark_unpin">Remove from quick access</string>
+    <string name="bookmark_delete">Delete bookmark</string>
+    <string name="history_sheet_title">History</string>
+    <string name="history_empty">None</string>
+    <string name="history_clear_title">Delete all history</string>
+
+    <string name="downloads_sheet_title">Downloads</string>
+    <string name="downloads_empty">None</string>
+    <string name="download_confirm_title">Download this file?</string>
+    <string name="download_confirm_start">Download</string>
+    <string name="download_confirm_cancel_all">Cancel all</string>
+    <string name="download_waiting">Waiting</string>
+    <string name="download_progress">%1$d%% · %2$s / %3$s</string>
+    <string name="download_progress_unknown">Downloading · %1$s</string>
+    <string name="download_failed">Failed</string>
+    <string name="download_missing">File missing</string>
+    <string name="download_forget">Remove from list</string>
+    <string name="download_delete_file">Delete file</string>
+    <string name="download_delete_title">Delete file</string>
+
+    <!-- Context menu -->
+    <string name="ctx_open_new_tab">Open in new tab</string>
+    <string name="ctx_open_background">Open in new tab in background</string>
+    <string name="ctx_copy_link">Copy link</string>
+    <string name="ctx_save_image">Save image</string>
+    <string name="ctx_copy_image_url">Copy image URL</string>
+    <!-- Short labels for the image pie menu (#44); about 50dp fits, measured at 10dp text (#90). -->
+    <string name="pie_save_image">Save image</string>
+    <string name="pie_copy_image_url">Image URL</string>
+    <string name="pie_copy_link">Copy link</string>
+    <string name="pie_open_new_tab">New tab</string>
+    <string name="pie_open_background">Background</string>
+
+    <!-- Home button slid up from or held (#105) -->
+    <string name="pie_quick_access_all">All</string>
+    <string name="quick_access_all">Show all quick access</string>
+
+    <!-- Held divider or tab of a split page area (#100) -->
+    <string name="pie_split_end">End split</string>
+    <string name="split_end">End split view</string>
+    <string name="pie_split_swap">Swap</string>
+    <string name="split_swap">Swap the two tabs</string>
+    <string name="pie_split_side_by_side">Side by side</string>
+    <string name="split_side_by_side">Arrange side by side</string>
+    <string name="pie_split_stacked">Stacked</string>
+    <string name="split_stacked">Arrange top and bottom</string>
+
+    <!-- Dialogs -->
+    <string name="http_auth_title">Sign in (%1$s)</string>
+    <string name="http_auth_username">Username</string>
+    <string name="http_auth_password">Password</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_login">Sign in</string>
+
+    <!-- Toasts -->
+    <string name="toast_qr_preparing">Getting the QR scanner ready. Try again in a moment</string>
+    <string name="toast_qr_failed">Couldn\'t open the QR scanner</string>
+    <string name="toast_open_html_failed">Couldn\'t open the HTML file</string>
+    <string name="toast_picture_failed">Couldn\'t set the image</string>
+    <string name="toast_bookmark_added">Bookmark added</string>
+    <string name="toast_bookmark_removed">Bookmark removed</string>
+    <string name="toast_bookmarks_full">You can have up to %1$d bookmarks</string>
+    <string name="toast_quick_access_added">Added to quick access</string>
+    <string name="toast_quick_access_removed">Removed from quick access</string>
+    <string name="toast_download_started">Downloading: %1$s</string>
+    <string name="toast_download_saved">Saved: %1$s</string>
+    <string name="toast_download_failed">Download failed</string>
+    <string name="toast_download_unsupported">Can\'t download this</string>
+    <string name="toast_download_missing">File not found</string>
+    <string name="toast_download_open_failed">Couldn\'t open the file</string>
+    <string name="toast_download_delete_failed">Couldn\'t delete the file</string>
+    <string name="toast_no_app_for_file">No app can open this file</string>
+    <string name="toast_no_external_browser">No other browser found</string>
+    <string name="toast_no_app_for_link">No app can open this link</string>
+    <string name="toast_shortcut_unsupported">Can\'t add to Home screen</string>
+
+    <string name="pdf_title">PDF</string>
+    <string name="cd_pdf_save">Save to device</string>
+    <string name="toast_pdf_share_failed">Couldn\'t share the PDF</string>
+    <string name="cd_pdf_page">PDF page %1$d of %2$d</string>
+    <string name="pdf_page_number">%1$d / %2$d</string>
+    <string name="pdf_loading">Loading</string>
+    <string name="pdf_page_failed">Can\'t display this page</string>
+    <string name="pdf_error_network">Couldn\'t download the PDF. Check your connection</string>
+    <string name="pdf_error_http">Couldn\'t download the PDF (HTTP %1$d)</string>
+    <string name="pdf_error_not_pdf">The site didn\'t return a PDF. You may have been signed out</string>
+    <string name="pdf_error_unreadable">Couldn\'t read the file</string>
+    <string name="pdf_error_crashed">Something went wrong while showing the PDF</string>
+    <string name="pdf_error_broken">Can\'t display this PDF because it\'s damaged</string>
+    <string name="pdf_error_password">Can\'t display password-protected PDFs</string>
+    <string name="action_retry">Try again</string>
+    <string name="download_open_with">Open with another app</string>
+    <!-- Media notification (#132) -->
+    <string name="media_channel">Media playback</string>
+    <string name="media_private_title">Playing in a private tab</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
+    <string name="media_rewind">Rewind 10 seconds</string>
+    <string name="media_forward">Forward 10 seconds</string>
+    <string name="media_stop">Stop playback</string>
+
+    <!-- Menu items, toggles and gestures (#161, #162, #163, #165, #166, #167) -->
+    <string name="menu_reader">Reader</string>
+    <string name="menu_fullscreen">Full screen</string>
+    <string name="menu_orientation">Orientation</string>
+    <string name="menu_save_page">Save page</string>
+    <string name="menu_block_off">Blocking off</string>
+    <string name="cd_block_off">Turn all blocking off for now</string>
+    <string name="menu_toggle_background_playback">Background</string>
+    <string name="menu_toggle_video_skip">Video skip</string>
+    <string name="menu_toggle_pull_to_refresh">Pull refresh</string>
+    <string name="menu_toggle_hide_bars">Hide bars</string>
+    <string name="menu_toggle_pie_menu">Pie menu</string>
+    <string name="toast_setting_on">%1$s: on</string>
+    <string name="toast_setting_off">%1$s: off</string>
+    <string name="toast_fullscreen_exit">Go back to leave full screen</string>
+    <string name="toast_block_off">All blocking is off until the app is closed</string>
+    <string name="toast_block_on">Blocking is back on</string>
+    <string name="toast_reader_failed">There is no article to show on this page</string>
+    <string name="orientation_auto">Automatic (follow the device)</string>
+    <string name="orientation_portrait">Portrait</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="save_page_title">Save page</string>
+    <string name="save_page_pdf">PDF (from the print screen)</string>
+    <string name="save_page_archive">Web archive (.mht)</string>
+    <string name="video_skipped_forward">+%1$d s</string>
+    <string name="video_skipped_back">−%1$d s</string>
+    <string name="settings_use_pie_menu">Pie menus for long presses</string>
+    <string name="settings_use_pie_menu_note">When off, they are lists instead, with the items and order set under “Pie menu”</string>
+    <string name="settings_pull_to_refresh">Pull down at the top of a page to reload</string>
+    <string name="settings_video_skip">Double-tap the sides of a video to skip 10 s</string>
+    <string name="settings_video_skip_note">Keep tapping to skip further. A change applies from the next page you open</string>
+    <string name="settings_tab_bar_height">Tab bar thickness</string>
+    <string name="settings_address_bar_height">Address bar thickness</string>
+</resources>

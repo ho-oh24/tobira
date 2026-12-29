@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The light counterparts of values/color_themes.xml (#148). -->
+    <style name="Theme.Tobira.Tinted.Blue">
+        <item name="themeBar">#D3E3F1</item>
+        <item name="themeBarElevated">#E9F1F8</item>
+        <item name="themeSheet">#E3EDF6</item>
+        <item name="themeInput">#EFF5FA</item>
+        <item name="themeTabActive">#F6FAFD</item>
+        <item name="themeHighlight">#B2CCE2</item>
+        <item name="themeAccent">#17598B</item>
+        <item name="themeAccentSurface">#2417598B</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Green">
+        <item name="themeBar">#D3E4D9</item>
+        <item name="themeBarElevated">#E9F2EC</item>
+        <item name="themeSheet">#E2EEE6</item>
+        <item name="themeInput">#EFF6F1</item>
+        <item name="themeTabActive">#F6FBF8</item>
+        <item name="themeHighlight">#B2CEBC</item>
+        <item name="themeAccent">#23603B</item>
+        <item name="themeAccentSurface">#2423603B</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Brown">
+        <item name="themeBar">#EADDCE</item>
+        <item name="themeBarElevated">#F5EEE5</item>
+        <item name="themeSheet">#F1E8DD</item>
+        <item name="themeInput">#F8F2EB</item>
+        <item name="themeTabActive">#FCF9F5</item>
+        <item name="themeHighlight">#D7C3AB</item>
+        <item name="themeAccent">#754B12</item>
+        <item name="themeAccentSurface">#24754B12</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Rose">
+        <item name="themeBar">#F0D9E0</item>
+        <item name="themeBarElevated">#F8EBEF</item>
+        <item name="themeSheet">#F5E4E9</item>
+        <item name="themeInput">#FAF0F3</item>
+        <item name="themeTabActive">#FDF7F9</item>
+        <item name="themeHighlight">#E0BAC5</item>
+        <item name="themeAccent">#90314B</item>
+        <item name="themeAccentSurface">#2490314B</item>
+    </style>
+</resources>

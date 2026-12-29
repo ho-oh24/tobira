@@ -1,0 +1,96 @@
+package io.github.hooh24.tobira.browser
+
+import io.github.hooh24.tobira.search.SearchConfig
+import io.github.hooh24.tobira.search.SearchEngine
+import io.github.hooh24.tobira.search.SearchEngines
+
+object UrlResolver {
+    /** Used when no search engine is configured (see [SearchConfig.defaultTemplate]). */
+    const val SEARCH_URL_TEMPLATE = SearchEngines.FALLBACK_TEMPLATE
+
+    private val SCHEME_WITH_AUTHORITY = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*://.+")
+    private val KNOWN_OPAQUE_SCHEMES = setOf("about:", "javascript:", "data:", "file:", "view-source:", "blob:")
+    private val LOCALHOST_REGEX = Regex("^localhost(:\\d+)?(/.*)?$", RegexOption.IGNORE_CASE)
+    private val IPV4_REGEX = Regex("^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(:\\d+)?(/.*)?$")
+    private val IPV6_REGEX = Regex("^\\[[0-9a-fA-F:]+](:\\d+)?(/.*)?$")
+    private val DOMAIN_HOST_REGEX = Regex("^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+(?:[a-zA-Z]{2,63}|xn--[a-zA-Z0-9-]{2,59})$")
+
+    /**
+     * Address bar input: `<keyword> <query>` engine shortcuts first, then the URL / search rules of
+     * [resolveInput] with the configured default engine.
+     *
+     * With an engine [picked] for this edit (#104) everything is a query for it, even what looks
+     * like a URL, except [uneditedText]: what the bar held when editing began.
+     */
+    fun resolveAddressInput(
+        rawInput: String,
+        config: SearchConfig,
+        picked: SearchEngine? = null,
+        uneditedText: String? = null,
+    ): String? {
+        SearchEngines.matchEngine(rawInput, config.engines, picked.takeIf { rawInput != uneditedText })
+            ?.let { return it.url }
+        return resolveInput(rawInput, config.defaultTemplate)
+    }
+
+    fun resolveInput(rawInput: String, searchTemplate: String = SEARCH_URL_TEMPLATE): String? {
+        val input = rawInput.trim()
+        if (input.isEmpty()) return null
+
+        val hasWhitespace = input.any { it.isWhitespace() }
+        if (hasWhitespace) {
+            return buildSearchUrl(input, searchTemplate)
+        }
+
+        val lower = input.lowercase()
+        if (SCHEME_WITH_AUTHORITY.matches(input) || KNOWN_OPAQUE_SCHEMES.any { lower.startsWith(it) }) {
+            return input
+        }
+
+        if (LOCALHOST_REGEX.matches(input) || IPV4_REGEX.matches(input) || IPV6_REGEX.matches(input)) {
+            return "http://$input"
+        }
+
+        val hostCandidate = extractHostBeforePortOrPath(input)
+        if (hostCandidate != null && DOMAIN_HOST_REGEX.matches(hostCandidate)) {
+            return "https://$input"
+        }
+
+        return buildSearchUrl(input, searchTemplate)
+    }
+
+    fun buildSearchUrl(query: String, searchTemplate: String = SEARCH_URL_TEMPLATE): String =
+        SearchEngines.fillTemplate(searchTemplate, query)
+
+    /** Whether two tab URLs show the same page (#61): the fragment and a trailing slash do not count. */
+    fun isSamePage(a: String, b: String): Boolean {
+        fun key(url: String) = url.trim().substringBefore('#').trimEnd('/')
+        if (a.isBlank() || b.isBlank()) return false
+        return key(a) == key(b)
+    }
+
+    fun formatForAddressBar(url: String?): String {
+        if (url.isNullOrBlank() || url == "about:blank") return ""
+        return url.removePrefix("https://").trimEnd('/')
+    }
+
+    fun extractHost(url: String?): String {
+        if (url.isNullOrBlank()) return ""
+        return runCatching {
+            java.net.URI(url).host.orEmpty()
+        }.getOrDefault("")
+    }
+
+    private fun extractHostBeforePortOrPath(input: String): String? {
+        val pathSplit = input.indexOfAny(charArrayOf('/', '?', '#'))
+        val authority = if (pathSplit >= 0) input.substring(0, pathSplit) else input
+        if (authority.isEmpty() || authority.contains('@')) return null
+        val colonIdx = authority.indexOf(':')
+        if (colonIdx >= 0) {
+            val portPart = authority.substring(colonIdx + 1)
+            if (portPart.isEmpty() || !portPart.all { it.isDigit() }) return null
+            return authority.substring(0, colonIdx)
+        }
+        return authority
+    }
+}

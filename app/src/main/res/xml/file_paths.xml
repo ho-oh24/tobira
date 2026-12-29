@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- HTML files opened from other apps (#50). -->
+    <cache-path
+        name="opened_html"
+        path="opened_html/" />
+    <!-- Copies of PDFs being shared (#116). -->
+    <cache-path
+        name="shared_pdf"
+        path="shared_pdf/" />
+</paths>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The field looks as tall as the address bar's, while its touch area fills the find bar. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/bg_url_input"
+    android:insetTop="5dp"
+    android:insetBottom="5dp" />

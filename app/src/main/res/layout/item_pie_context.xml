@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of the pie menus to rearrange (#121). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/bg_pie_context"
+    android:gravity="center"
+    android:maxLines="1"
+    android:minWidth="48dp"
+    android:minHeight="48dp"
+    android:paddingHorizontal="12dp"
+    android:textColor="@color/text_secondary"
+    android:textSize="14sp" />
