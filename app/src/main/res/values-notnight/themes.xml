@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.Tobira" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Default color theme. As in the dark one, what lies on top is lighter. -->
+        <item name="themeBar">#E2E4E8</item>
+        <item name="themeBarElevated">#F1F2F4</item>
+        <item name="themeSheet">#EDEEF1</item>
+        <item name="themeInput">#F6F7F8</item>
+        <item name="themeTabActive">#FAFBFC</item>
+        <item name="themeHighlight">#CBCED4</item>
+        <item name="themeAccent">#0B5F7B</item>
+        <item name="themeAccentSurface">#240B5F7B</item>
+
+        <!-- Material's own are tinted violet. -->
+        <item name="colorSurfaceContainer">?attr/themeSheet</item>
+        <item name="colorSurfaceContainerHigh">?attr/themeSheet</item>
+        <item name="colorSurfaceContainerHighest">?attr/themeHighlight</item>
+        <item name="colorSecondaryContainer">?attr/themeHighlight</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

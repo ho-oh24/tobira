@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tab list sheet; TabListSheet works out the size of the cards from these (#103). -->
+    <dimen name="tab_sheet_header_height">48dp</dimen>
+    <dimen name="tab_sheet_divider_height">1dp</dimen>
+    <dimen name="tab_sheet_padding_bottom">12dp</dimen>
+    <dimen name="tab_strip_padding_top">12dp</dimen>
+    <dimen name="tab_card_label_height">44dp</dimen>
+    <dimen name="tab_card_margin">4dp</dimen>
+    <dimen name="tab_card_min_width">160dp</dimen>
+
+    <!-- Tab bar in a row (#107), and as a column beside the page (#102). -->
+    <dimen name="tab_bar_height">32dp</dimen>
+    <dimen name="tab_bar_new_tab_width">36dp</dimen>
+    <dimen name="tab_bar_line">1dp</dimen>
+    <dimen name="tab_bar_side_width">132dp</dimen>
+    <dimen name="tab_bar_side_tab_height">40dp</dimen>
+
+    <dimen name="quick_access_tile_radius">12dp</dimen>
+
+    <!-- Editor of the ≡ menu -->
+    <dimen name="menu_edit_tile_height">60dp</dimen>
+    <dimen name="menu_edit_separator_height">11dp</dimen>
+</resources>

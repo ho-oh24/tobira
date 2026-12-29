@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ≡ menu, floating next to the address bar over everything else (#173). -->
+<io.github.hooh24.tobira.ui.FloatingMenuLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <!-- A tap on it closes the menu. -->
+    <View
+        android:id="@+id/menuScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim_pie_menu"
+        android:importantForAccessibility="no"
+        android:soundEffectsEnabled="false" />
+
+    <LinearLayout
+        android:id="@+id/menuCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_floating_menu"
+        android:clickable="true"
+        android:clipToOutline="true"
+        android:elevation="6dp"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:orientation="vertical"
+        android:padding="1dp"
+        android:soundEffectsEnabled="false">
+
+        <!-- All tiles, scrolled up and down. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/menuGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fadingEdgeLength="16dp"
+            android:overScrollMode="never"
+            android:paddingHorizontal="4dp"
+            android:requiresFadingEdge="vertical" />
+
+        <!-- In place of the tiles after a long press on one (#120); see MenuEditor. -->
+        <LinearLayout
+            android:id="@+id/menuEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="6dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/menu_edit_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/btnMenuEditReset"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_ripple"
+                    android:contentDescription="@string/cd_reset_menu_layout"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_refresh"
+                    app:tint="@color/text_secondary" />
+
+                <TextView
+                    android:id="@+id/btnMenuEditDone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_ripple"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/action_done"
+                    android:textColor="?attr/themeAccent"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/menuEditGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fadingEdgeLength="16dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:paddingHorizontal="4dp"
+                android:requiresFadingEdge="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</io.github.hooh24.tobira.ui.FloatingMenuLayout>

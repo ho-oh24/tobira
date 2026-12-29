@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnTextZoomOut"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_text_zoom_out"
+            android:src="@drawable/ic_remove"
+            app:tint="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/txtTextZoomValue"
+            android:layout_width="96dp"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp" />
+
+        <ImageButton
+            android:id="@+id/btnTextZoomIn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_text_zoom_in"
+            android:src="@drawable/ic_add"
+            app:tint="@color/text_secondary" />
+    </LinearLayout>
+
+    <!-- Fixed height, so the buttons stay put while the sample grows. -->
+    <TextView
+        android:id="@+id/txtTextZoomSample"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/text_zoom_sample"
+        android:textColor="@color/text_primary" />
+</LinearLayout>

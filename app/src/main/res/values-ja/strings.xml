@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">tobira</string>
+
+    <string name="url_hint">検索</string>
+    <string name="find_in_page_hint">ページ内検索</string>
+    <string name="new_tab_title">新しいタブ</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_new_tab">新しいタブ</string>
+    <string name="cd_tab_list">タブ一覧</string>
+    <string name="cd_tab_list_cards">横並び表示</string>
+    <string name="cd_tab_list_rows">リスト表示</string>
+    <string name="cd_menu">メニュー</string>
+    <string name="cd_close_tab">タブを閉じる</string>
+    <string name="cd_forward">進む</string>
+    <string name="cd_reload">再読込</string>
+    <string name="cd_stop">読込停止</string>
+    <string name="cd_bookmark_toggle">ブックマーク切替</string>
+    <string name="cd_bookmark_actions">ブックマークの操作</string>
+    <string name="cd_quick_access_toggle">クイックアクセス切替</string>
+    <string name="cd_delete_history">履歴を削除</string>
+    <string name="cd_clear_history">履歴をすべて削除</string>
+    <string name="cd_download_cancel">ダウンロードをキャンセル</string>
+    <string name="cd_download_actions">操作</string>
+    <string name="cd_dismiss_restore">閉じる</string>
+    <string name="cd_fill_suggestion">入力欄に入れる</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_add">追加</string>
+    <string name="cd_set_default_engine">既定にする</string>
+    <string name="cd_reset_menu_layout">初期配置に戻す</string>
+    <string name="cd_qr_scan">QRコードを読み取る</string>
+    <string name="cd_home">ホーム</string>
+    <string name="cd_site_info">サイト情報</string>
+    <string name="cd_search_engine">検索エンジン</string>
+    <string name="cd_next_search_engine">次の検索エンジン</string>
+    <string name="cd_previous_search_engine">前の検索エンジン</string>
+    <string name="cd_find_previous">前の一致</string>
+    <string name="cd_find_next">次の一致</string>
+    <string name="cd_find_close">検索を閉じる</string>
+
+    <!-- Address bar long-press menu (#34) -->
+    <string name="address_menu_copy">コピー</string>
+    <string name="address_menu_paste">貼り付け</string>
+    <string name="pie_paste_and_go">貼って開く</string>
+    <string name="address_menu_paste_and_go">貼り付けて開く</string>
+
+    <!-- Site info dialog (#35) -->
+    <string name="site_info_secure">この接続は保護されています</string>
+    <string name="site_info_insecure">この接続は保護されていません。入力した情報が第三者に見られるおそれがあります。</string>
+    <string name="site_info_issued_to">発行先: %1$s</string>
+    <string name="site_info_issued_by">発行者: %1$s</string>
+    <string name="site_info_validity">有効期間: %1$s 〜 %2$s</string>
+
+    <!-- Menu items (pages of 2 x 5 icon tiles) -->
+    <string name="menu_forward">進む</string>
+    <string name="menu_reload">再読込</string>
+    <string name="menu_stop">停止</string>
+    <string name="menu_bookmark_add">ブクマ追加</string>
+    <string name="menu_bookmark_remove">ブクマ解除</string>
+    <string name="menu_quick_access">クイック</string>
+    <string name="menu_find_in_page">ページ内検索</string>
+    <string name="menu_bookmark_list">ブックマーク</string>
+    <string name="menu_history">履歴</string>
+    <string name="menu_downloads">ダウンロード</string>
+    <string name="menu_recently_closed">閉じたタブ</string>
+    <string name="cd_recently_closed">最近閉じたタブ</string>
+    <string name="menu_private_tab">プライベート</string>
+    <string name="cd_private_tab">プライベートタブを開く</string>
+    <string name="menu_night_mode">ナイト</string>
+    <string name="menu_display_mode">明暗テーマ</string>
+    <string name="menu_desktop_mode">PC版</string>
+    <string name="menu_text_zoom">文字サイズ</string>
+    <string name="menu_share">共有</string>
+    <string name="menu_add_to_home">ホーム</string>
+    <string name="menu_open_external_browser">外部</string>
+    <string name="menu_settings">設定</string>
+    <string name="menu_ad_block">広告ブロック</string>
+    <string name="cd_ad_block_toggle">このサイトの広告ブロック切替</string>
+    <string name="toast_ad_block_site_on">広告ブロック オン</string>
+    <string name="toast_ad_block_site_off">広告ブロック オフ</string>
+
+    <!-- Rearranging the menu (#120) -->
+    <string name="menu_edit_title">メニューを編集</string>
+    <string name="menu_edit_add_title">メニューに追加</string>
+    <string name="menu_edit_reset_title">初期配置に戻しますか？</string>
+    <string name="cd_menu_edit_remove">%1$sを外す</string>
+    <string name="cd_menu_edit_add">%1$sを追加</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_search_hint">設定を検索</string>
+    <string name="settings_search_empty">一致する設定はありません</string>
+    <string name="settings_group_display">表示</string>
+    <string name="settings_group_controls">操作</string>
+    <string name="settings_group_search">検索</string>
+    <string name="settings_group_sites">サイト</string>
+    <string name="settings_group_data">データ</string>
+    <string name="settings_group_extensions">連携</string>
+    <string name="settings_bars">タブバーとアドレスバー</string>
+    <string name="settings_group_tab_bar">タブバー</string>
+    <string name="settings_group_address_bar">アドレスバー</string>
+    <string name="settings_group_both_bars">タブバーとアドレスバー共通</string>
+    <string name="settings_search_engines">検索エンジン</string>
+    <string name="settings_home">ホーム画面</string>
+    <string name="home_background">背景画像を選ぶ</string>
+    <string name="home_background_remove">背景画像を外す</string>
+    <string name="home_background_dim">暗さ</string>
+    <string name="home_show_logo">ロゴ</string>
+    <string name="home_show_search_box">検索ボックス</string>
+    <string name="home_show_quick_access">クイックアクセス</string>
+    <string name="settings_pie_menu">パイメニュー</string>
+    <string name="pie_context_link">リンク</string>
+    <string name="pie_context_image">画像</string>
+    <string name="pie_context_image_link">画像＋リンク</string>
+    <string name="pie_context_split">画面分割</string>
+    <string name="pie_context_address_bar">アドレスバー</string>
+    <string name="settings_display_mode">ライト／ダークテーマ</string>
+    <string name="display_mode_dark">ダーク（標準）</string>
+    <string name="display_mode_light">ライト</string>
+    <string name="display_mode_system">端末の設定に合わせる</string>
+    <string name="settings_tab_width">タブの幅</string>
+    <string name="tab_width_icon_only">アイコンのみ</string>
+    <string name="tab_width_dp">%1$d dp</string>
+    <string name="tab_width_reset">標準に戻す</string>
+    <string name="settings_home_button">ホームボタン</string>
+    <string name="settings_home_button_note">オフにすると、ここから開くクイックアクセスのパイメニューも使えなくなります</string>
+    <string name="settings_confirm_downloads">ダウンロード前に確認</string>
+    <string name="settings_color_theme">カラーテーマ</string>
+    <string name="color_theme_gray">グレー（標準）</string>
+    <string name="color_theme_blue">ブルー</string>
+    <string name="color_theme_green">グリーン</string>
+    <string name="color_theme_brown">ブラウン</string>
+    <string name="color_theme_rose">ローズ</string>
+    <string name="settings_tab_bar_portrait">縦画面のタブバー位置</string>
+    <string name="settings_tab_bar_landscape">横画面のタブバー位置</string>
+    <string name="tab_bar_bottom">下</string>
+    <string name="tab_bar_top">上</string>
+    <string name="tab_bar_left">左</string>
+    <string name="tab_bar_right">右</string>
+    <string name="tab_bar_hidden">隠す</string>
+    <string name="settings_address_bar_position">アドレスバーの位置</string>
+    <string name="settings_hide_bars_on_scroll">スクロールでバーを隠す</string>
+    <string name="settings_swipe_viewed_order">横スワイプでタブを見た順に切り替え</string>
+    <string name="settings_swipe_viewed_order_note">アドレスバーの横スワイプで、タブバーの並び順ではなく最後に見た順に移動します</string>
+    <string name="settings_tab_list_button">タブ一覧ボタン</string>
+    <string name="settings_tab_list_button_note">オフでも、タブバーをページ側へスワイプすると一覧が開きます。タブバーが左・右・隠すのときは常に表示します</string>
+    <string name="settings_background_playback">バックグラウンド再生</string>
+    <string name="settings_background_playback_note">アプリを離れても再生を続け、通知から操作できます</string>
+    <string name="settings_language">言語（Language）</string>
+    <string name="language_system">端末の設定に合わせる</string>
+    <string name="settings_ad_block">広告・トラッカーブロック</string>
+    <string name="settings_search_filter">検索結果のサイト除外</string>
+    <string name="text_zoom_percent" formatted="false">%d%%</string>
+    <string name="text_zoom_reset" formatted="false">100%に戻す</string>
+    <string name="text_zoom_sample">文字の見本 Aa</string>
+    <string name="cd_text_zoom_out">文字を小さく</string>
+    <string name="cd_text_zoom_in">文字を大きく</string>
+    <string name="settings_backup">設定のバックアップと復元</string>
+    <string name="backup_export">ファイルに保存</string>
+    <string name="backup_import">ファイルから復元</string>
+    <string name="backup_restore_title">設定を復元しますか？</string>
+    <string name="backup_restore_message">今の設定はファイルの内容で上書きされます。</string>
+    <string name="toast_copied">コピーしました</string>
+    <string name="toast_backup_saved">設定を保存しました</string>
+    <plurals name="toast_backup_saved_altered">
+        <item quantity="other">設定を保存しました。%1$d件は、URLのログイン情報を除いたか、保存できないため省きました</item>
+    </plurals>
+    <string name="toast_backup_save_failed">設定を保存できませんでした</string>
+    <string name="toast_backup_restored">設定を復元しました</string>
+    <string name="toast_backup_restore_failed">復元できませんでした。設定は元のままです</string>
+    <string name="toast_backup_read_failed">ファイルを読み込めませんでした。設定は元のままです</string>
+    <string name="toast_backup_broken">設定ファイルではないか、壊れています。設定は元のままです</string>
+    <string name="toast_backup_too_new">新しいバージョンのtobiraで作られたファイルです。設定は元のままです</string>
+    <string name="settings_bookmark_html">ブックマークの取り込みと書き出し</string>
+    <string name="bookmark_html_bar">ブックマークバー</string>
+    <string name="bookmark_html_import">HTMLから取り込む</string>
+    <string name="bookmark_html_export">HTMLに書き出す</string>
+    <plurals name="toast_bookmark_exported">
+        <item quantity="other">%1$d件を書き出しました</item>
+    </plurals>
+    <plurals name="toast_bookmark_exported_partly">
+        <item quantity="other">%1$d件を書き出しました。Webページではない%2$d件は省きました</item>
+    </plurals>
+    <string name="toast_bookmark_export_empty">書き出せるブックマークがありません</string>
+    <string name="toast_bookmark_export_failed">書き出せませんでした</string>
+    <string name="bookmark_import_title">取り込むブックマーク</string>
+    <string name="bookmark_import_reading">読み込み中…</string>
+    <string name="bookmark_import_select_all">すべて選択</string>
+    <string name="bookmark_import_no_folder">フォルダなし</string>
+    <string name="bookmark_import_count">%1$d / %2$d件</string>
+    <string name="bookmark_import_add">%1$d件を追加</string>
+    <string name="bookmark_import_left_out">登録済み・重複の%1$d件と、Webページではない%2$d件は除いています</string>
+    <string name="bookmark_import_empty">取り込めるブックマークがありません</string>
+    <string name="cd_bookmark_import_select_folder">%1$sをすべて選択</string>
+    <plurals name="toast_bookmark_import_added">
+        <item quantity="other">%1$d件をブックマークに追加しました</item>
+    </plurals>
+    <string name="toast_bookmark_import_too_many">ブックマークは%1$d件までです。あと%2$d件追加できます</string>
+    <string name="toast_bookmark_import_read_failed">ファイルを読み込めませんでした</string>
+    <string name="toast_bookmark_import_failed">追加できませんでした</string>
+    <string name="settings_clear_browsing_data">閲覧データの削除</string>
+    <string name="browsing_data_cookies">Cookie</string>
+    <string name="browsing_data_cache">キャッシュ</string>
+    <string name="browsing_data_site_data">サイトデータ・サイトの権限</string>
+    <string name="toast_browsing_data_cleared">削除しました</string>
+    <string name="search_filter_enabled">検索結果のサイト除外</string>
+    <string name="search_filter_list_title">購読リスト (%1$s)</string>
+    <string name="ad_block_enabled">広告ブロック</string>
+    <string name="tracker_block_enabled">トラッカーブロック</string>
+    <string name="ad_block_update_now">今すぐ更新</string>
+    <string name="ad_block_updating">更新中</string>
+    <string name="ad_block_allowed_sites">許可サイト</string>
+    <plurals name="ad_block_list_status">
+        <item quantity="other">%1$s件 · %2$s</item>
+    </plurals>
+    <string name="ad_block_list_never">未取得</string>
+    <string name="ad_block_list_failed">失敗</string>
+    <string name="ad_block_field_url">フィルターリストURL</string>
+    <string name="toast_ad_block_url_invalid">URLが不正</string>
+    <string name="toast_ad_block_duplicate">登録済み</string>
+    <string name="cd_toggle_list">有効切替</string>
+    <string name="engines_empty">なし</string>
+    <string name="engine_field_keyword">キーワード</string>
+    <string name="engine_field_name">名前</string>
+    <string name="engine_field_url" formatted="false">URL（%s = 検索語）</string>
+    <string name="engine_logo_pick">ロゴ画像を選ぶ</string>
+    <string name="engine_logo_reset">サイトのアイコンに戻す</string>
+    <string name="toast_engine_keyword_invalid">キーワードが不正</string>
+    <string name="toast_engine_keyword_duplicate">キーワード重複</string>
+    <string name="toast_engine_url_invalid" formatted="false">URLに %s が必要</string>
+
+    <!-- Site permissions (#86) -->
+    <string name="settings_site_permissions">サイトの権限</string>
+    <string name="site_permission_camera">カメラ</string>
+    <string name="site_permission_microphone">マイク</string>
+    <string name="site_permission_location">位置情報</string>
+    <!-- The same inside a sentence; more than one are joined by the separator. -->
+    <string name="site_permission_camera_inline">カメラ</string>
+    <string name="site_permission_microphone_inline">マイク</string>
+    <string name="site_permission_location_inline">位置情報</string>
+    <string name="site_permission_separator">・</string>
+    <string name="site_permission_title">%1$sの使用を許可しますか？</string>
+    <string name="site_permission_allow">許可</string>
+    <string name="site_permission_allow_once">今回だけ許可</string>
+    <string name="site_permission_deny">拒否</string>
+    <string name="site_permission_status_allowed">許可</string>
+    <string name="site_permission_status_blocked">拒否</string>
+    <string name="site_permission_android_blocked">tobira に%1$sの権限がありません。Android の設定で許可してください。</string>
+    <string name="site_permission_open_settings">設定を開く</string>
+    <string name="site_permission_status">%1$s · %2$s</string>
+    <string name="site_permission_clear_title">サイトの権限をすべて削除</string>
+
+    <!-- Suggestions -->
+    <string name="suggest_engine_search">%1$s で検索</string>
+
+    <!-- New Tab Page & Quick Access -->
+    <string name="action_delete">削除</string>
+    <string name="action_edit">編集</string>
+    <string name="action_save">保存</string>
+    <string name="action_done">完了</string>
+    <string name="action_close">閉じる</string>
+    <string name="quick_access_field_title">タイトル</string>
+    <string name="quick_access_field_url">URL</string>
+    <string name="quick_access_icon_pick">アイコン画像を選ぶ</string>
+    <string name="quick_access_icon_reset">文字に戻す</string>
+
+    <!-- Session restore overlay -->
+    <string name="restore_session_message">前回のタブ (%1$d)</string>
+    <string name="action_restore">復元</string>
+    <string name="action_search_selection">検索</string>
+    <string name="toast_selection_unavailable">選択した文字を取得できませんでした</string>
+    <string name="recently_closed_title">最近閉じたタブ</string>
+    <string name="recently_closed_empty">最近閉じたタブはありません</string>
+    <string name="action_clear_all">すべて消去</string>
+    <string name="duplicate_tab_message">このタブをもう1つ開きますか？</string>
+    <string name="action_open">開く</string>
+    <string name="closed_tab_message">タブを閉じました: %1$s</string>
+
+    <!-- Private tabs (#88) -->
+    <string name="private_tab_title">プライベートタブ</string>
+    <string name="private_tab_info">プライベートタブの履歴・Cookie・サイトデータは残りません。ダウンロードしたファイルは残ります。</string>
+    <string name="closed_private_tab_message">プライベートタブを閉じました</string>
+    <string name="toast_private_tab_unsupported">端末のWebViewが対応していないため、プライベートタブは使えません</string>
+
+    <!-- Open-in-app overlay (#18) -->
+    <string name="redirect_app_message">%1$s を開きますか？</string>
+    <string name="redirect_app_message_generic">アプリで開きますか？</string>
+    <string name="action_open_app">開く</string>
+
+    <!-- Sheets -->
+    <string name="tabs_sheet_title">タブ (%1$d)</string>
+    <string name="bookmark_list_title">ブックマーク</string>
+    <string name="bookmark_list_search_hint">ブックマークを検索</string>
+    <string name="bookmark_list_empty">なし</string>
+    <string name="bookmark_list_no_match">見つかりません</string>
+    <string name="bookmark_pin">クイックアクセスに追加</string>
+    <string name="bookmark_unpin">クイックアクセスから外す</string>
+    <string name="bookmark_delete">ブックマークを削除</string>
+    <string name="history_sheet_title">履歴</string>
+    <string name="history_empty">なし</string>
+    <string name="history_clear_title">履歴をすべて削除</string>
+
+    <string name="downloads_sheet_title">ダウンロード</string>
+    <string name="downloads_empty">なし</string>
+    <string name="download_confirm_title">ダウンロードしますか？</string>
+    <string name="download_confirm_start">ダウンロード</string>
+    <string name="download_confirm_cancel_all">すべてキャンセル</string>
+    <string name="download_waiting">待機中</string>
+    <string name="download_progress">%1$d%% · %2$s / %3$s</string>
+    <string name="download_progress_unknown">ダウンロード中 · %1$s</string>
+    <string name="download_failed">失敗</string>
+    <string name="download_missing">ファイルなし</string>
+    <string name="download_forget">一覧から消す</string>
+    <string name="download_delete_file">ファイルも削除</string>
+    <string name="download_delete_title">ファイルを削除</string>
+
+    <!-- Context menu -->
+    <string name="ctx_open_new_tab">新しいタブで開く</string>
+    <string name="ctx_open_background">バックグラウンドで新しいタブで開く</string>
+    <string name="ctx_copy_link">リンクをコピー</string>
+    <string name="ctx_save_image">画像を保存</string>
+    <string name="ctx_copy_image_url">画像URLをコピー</string>
+    <!-- Short labels for the image pie menu (#44); about 5 characters fit. -->
+    <string name="pie_save_image">画像保存</string>
+    <string name="pie_copy_image_url">画像URL</string>
+    <string name="pie_copy_link">リンクURL</string>
+    <string name="pie_open_new_tab">新しいタブ</string>
+    <string name="pie_open_background">裏で開く</string>
+
+    <!-- Home button slid up from or held (#105) -->
+    <string name="pie_quick_access_all">すべて</string>
+    <string name="quick_access_all">クイックアクセスをすべて表示</string>
+
+    <!-- Held divider or tab of a split page area (#100) -->
+    <string name="pie_split_end">分割解除</string>
+    <string name="split_end">分割を解除</string>
+    <string name="pie_split_swap">入れ替え</string>
+    <string name="split_swap">2つのタブを入れ替え</string>
+    <string name="pie_split_side_by_side">左右分割</string>
+    <string name="split_side_by_side">左右に並べる</string>
+    <string name="pie_split_stacked">上下分割</string>
+    <string name="split_stacked">上下に並べる</string>
+
+    <!-- Dialogs -->
+    <string name="http_auth_title">認証 (%1$s)</string>
+    <string name="http_auth_username">ユーザー名</string>
+    <string name="http_auth_password">パスワード</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_login">ログイン</string>
+
+    <!-- Toasts -->
+    <string name="toast_qr_preparing">QRリーダーを準備中。少し待って再試行</string>
+    <string name="toast_qr_failed">QRリーダーを起動できません</string>
+    <string name="toast_open_html_failed">HTMLファイルを開けませんでした</string>
+    <string name="toast_picture_failed">画像を設定できませんでした</string>
+    <string name="toast_bookmark_added">ブックマーク追加</string>
+    <string name="toast_bookmark_removed">ブックマーク解除</string>
+    <string name="toast_bookmarks_full">ブックマークは%1$d件までです</string>
+    <string name="toast_quick_access_added">クイックアクセス追加</string>
+    <string name="toast_quick_access_removed">クイックアクセス解除</string>
+    <string name="toast_download_started">ダウンロード: %1$s</string>
+    <string name="toast_download_saved">保存: %1$s</string>
+    <string name="toast_download_failed">ダウンロード失敗</string>
+    <string name="toast_download_unsupported">ダウンロード不可</string>
+    <string name="toast_download_missing">ファイルが見つかりません</string>
+    <string name="toast_download_open_failed">ファイルを開けません</string>
+    <string name="toast_download_delete_failed">ファイルを削除できません</string>
+    <string name="toast_no_app_for_file">開けるアプリなし</string>
+    <string name="toast_no_external_browser">外部ブラウザなし</string>
+    <string name="toast_no_app_for_link">開けるアプリなし</string>
+    <string name="toast_shortcut_unsupported">ホームに追加不可</string>
+
+    <string name="pdf_title">PDF</string>
+    <string name="cd_pdf_save">端末に保存</string>
+    <string name="toast_pdf_share_failed">PDFを共有できませんでした</string>
+    <string name="cd_pdf_page">PDF %1$dページ目（全%2$dページ）</string>
+    <string name="pdf_page_number">%1$d / %2$d</string>
+    <string name="pdf_loading">読み込み中</string>
+    <string name="pdf_page_failed">このページは表示できません</string>
+    <string name="pdf_error_network">PDFを取得できませんでした。通信状況を確認してください</string>
+    <string name="pdf_error_http">PDFを取得できませんでした（HTTP %1$d）</string>
+    <string name="pdf_error_not_pdf">PDFではない内容が返されました。ログインが切れているかもしれません</string>
+    <string name="pdf_error_unreadable">ファイルを読み取れませんでした</string>
+    <string name="pdf_error_crashed">PDFの表示中に問題が起きました</string>
+    <string name="pdf_error_broken">PDFが壊れているため表示できません</string>
+    <string name="pdf_error_password">パスワード付きのPDFは表示できません</string>
+    <string name="action_retry">再試行</string>
+    <string name="download_open_with">他のアプリで開く</string>
+    <!-- Media notification (#132) -->
+    <string name="media_channel">再生中のメディア</string>
+    <string name="media_private_title">プライベートタブで再生</string>
+    <string name="media_play">再生</string>
+    <string name="media_pause">一時停止</string>
+    <string name="media_rewind">10秒戻す</string>
+    <string name="media_forward">10秒送る</string>
+    <string name="media_stop">再生を終了</string>
+
+    <!-- Menu items, toggles and gestures (#161, #162, #163, #165, #166, #167) -->
+    <string name="menu_reader">リーダー</string>
+    <string name="menu_fullscreen">全画面</string>
+    <string name="menu_orientation">画面の向き</string>
+    <string name="menu_save_page">ページ保存</string>
+    <string name="menu_block_off">ブロック無効</string>
+    <string name="cd_block_off">すべてのブロックを一時的に無効にする</string>
+    <string name="menu_toggle_background_playback">裏で再生</string>
+    <string name="menu_toggle_video_skip">動画スキップ</string>
+    <string name="menu_toggle_pull_to_refresh">引いて更新</string>
+    <string name="menu_toggle_hide_bars">バーを隠す</string>
+    <string name="menu_toggle_pie_menu">パイメニュー</string>
+    <string name="toast_setting_on">%1$s：オン</string>
+    <string name="toast_setting_off">%1$s：オフ</string>
+    <string name="toast_fullscreen_exit">戻る操作で全画面を終了します</string>
+    <string name="toast_block_off">ブロックをすべて無効にしました（アプリを終了すると元に戻ります）</string>
+    <string name="toast_block_on">ブロックを元に戻しました</string>
+    <string name="toast_reader_failed">このページには読みやすく表示できる記事がありません</string>
+    <string name="orientation_auto">自動（端末の設定に合わせる）</string>
+    <string name="orientation_portrait">縦に固定</string>
+    <string name="orientation_landscape">横に固定</string>
+    <string name="save_page_title">ページを保存</string>
+    <string name="save_page_pdf">PDF（印刷画面から保存）</string>
+    <string name="save_page_archive">ウェブアーカイブ（.mht）</string>
+    <string name="video_skipped_forward">+%1$d秒</string>
+    <string name="video_skipped_back">−%1$d秒</string>
+    <string name="settings_use_pie_menu">長押しメニューをパイメニューで表示</string>
+    <string name="settings_use_pie_menu_note">オフにすると一覧で表示します。項目と並び順は「パイメニュー」の設定のままです</string>
+    <string name="settings_pull_to_refresh">ページ最上部から引いて再読み込み</string>
+    <string name="settings_video_skip">動画の左右をダブルタップで10秒スキップ</string>
+    <string name="settings_video_skip_note">続けてタップするとさらに進み（戻り）ます。変更は次に開くページから反映されます</string>
+    <string name="settings_tab_bar_height">タブバーの太さ</string>
+    <string name="settings_address_bar_height">アドレスバーの太さ</string>
+</resources>

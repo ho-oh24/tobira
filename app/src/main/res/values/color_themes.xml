@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The color themes besides the default (#106), each with a ColorTheme entry. These are
+         the dark ones; values-notnight has the light ones (#148). None is violet, which marks private tabs (#88). -->
+    <style name="Theme.Tobira.Tinted">
+        <!-- Material dialogs and pop-up menus -->
+        <item name="colorSurfaceContainer">?attr/themeSheet</item>
+        <item name="colorSurfaceContainerHigh">?attr/themeSheet</item>
+        <item name="colorSurfaceContainerHighest">?attr/themeHighlight</item>
+        <item name="colorSecondaryContainer">?attr/themeHighlight</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Blue">
+        <item name="themeBar">#10283A</item>
+        <item name="themeBarElevated">#162F43</item>
+        <item name="themeSheet">#132B3E</item>
+        <item name="themeInput">#193247</item>
+        <item name="themeTabActive">#1C374D</item>
+        <item name="themeHighlight">#31506A</item>
+        <item name="themeAccent">#7CBBEA</item>
+        <item name="themeAccentSurface">#247CBBEA</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Green">
+        <item name="themeBar">#17281F</item>
+        <item name="themeBarElevated">#1F3329</item>
+        <item name="themeSheet">#1B2D24</item>
+        <item name="themeInput">#21362B</item>
+        <item name="themeTabActive">#24392E</item>
+        <item name="themeHighlight">#3A5646</item>
+        <item name="themeAccent">#7CC79A</item>
+        <item name="themeAccentSurface">#247CC79A</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Brown">
+        <item name="themeBar">#2B211A</item>
+        <item name="themeBarElevated">#362A21</item>
+        <item name="themeSheet">#30261E</item>
+        <item name="themeInput">#392D24</item>
+        <item name="themeTabActive">#3E3226</item>
+        <item name="themeHighlight">#584A3C</item>
+        <item name="themeAccent">#E0AE6C</item>
+        <item name="themeAccentSurface">#24E0AE6C</item>
+    </style>
+
+    <style name="Theme.Tobira.Tinted.Rose">
+        <item name="themeBar">#301D23</item>
+        <item name="themeBarElevated">#3C262D</item>
+        <item name="themeSheet">#352128</item>
+        <item name="themeInput">#3F2930</item>
+        <item name="themeTabActive">#462D36</item>
+        <item name="themeHighlight">#62444E</item>
+        <item name="themeAccent">#F0A0B4</item>
+        <item name="themeAccentSurface">#24F0A0B4</item>
+    </style>
+</resources>

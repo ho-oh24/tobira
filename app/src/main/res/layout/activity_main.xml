@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_canvas">
+
+    <!-- Lays out what is in it itself, bars over the page, as they can slide away (#138). -->
+    <io.github.hooh24.tobira.ui.BrowserLayout
+        android:id="@+id/browserContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="true"
+        android:focusableInTouchMode="true">
+
+        <FrameLayout
+            android:id="@+id/webViewHost"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/bg_canvas">
+
+            <!-- One page, or two side by side or above each other (#100). -->
+            <io.github.hooh24.tobira.ui.SplitPaneLayout
+                android:id="@+id/webViewContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- WebViews go in below this. New Tab Page: search bar + quick access grid -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/emptyTabView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/bg_canvas"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="56dp"
+                    android:paddingBottom="76dp"
+                    android:visibility="gone" />
+            </io.github.hooh24.tobira.ui.SplitPaneLayout>
+
+            <!-- Bottom overlays (closed-tab undo #22, open-in-app #18, session restore), stacked so both can show at once. -->
+            <LinearLayout
+                android:id="@+id/bottomBannerStack"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:elevation="6dp"
+                android:orientation="vertical"
+                android:outlineProvider="none"
+                android:paddingHorizontal="12dp"
+                android:paddingBottom="10dp">
+
+                <!-- Undo for a just-closed tab (#22). -->
+                <io.github.hooh24.tobira.ui.SwipeDismissLayout
+                    android:id="@+id/closedTabBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_restore_banner"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtClosedTabMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnRestoreClosedTab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/action_restore"
+                        android:textColor="@color/text_strong"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btnDismissClosedTab"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_dismiss_restore"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/text_secondary" />
+                </io.github.hooh24.tobira.ui.SwipeDismissLayout>
+
+                <!-- Asked after switching to a tab that already showed the page being opened (#61). -->
+                <io.github.hooh24.tobira.ui.SwipeDismissLayout
+                    android:id="@+id/duplicateTabBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_restore_banner"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtDuplicateTabMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/duplicate_tab_message"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnOpenDuplicateTab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/action_open"
+                        android:textColor="@color/text_strong"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btnDismissDuplicateTab"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_dismiss_restore"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/text_secondary" />
+                </io.github.hooh24.tobira.ui.SwipeDismissLayout>
+
+                <!-- Open-in-app prompt shown when a page redirects to another app (#18). -->
+                <io.github.hooh24.tobira.ui.SwipeDismissLayout
+                    android:id="@+id/appRedirectBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_restore_banner"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="6dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/imgRedirectAppIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/txtRedirectMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnOpenRedirectApp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/action_open_app"
+                        android:textColor="@color/text_strong"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btnDismissRedirect"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_dismiss_restore"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/text_secondary" />
+                </io.github.hooh24.tobira.ui.SwipeDismissLayout>
+
+                <!-- Lightweight session restore overlay -->
+                <io.github.hooh24.tobira.ui.SwipeDismissLayout
+                    android:id="@+id/restoreSessionBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_restore_banner"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtRestoreMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnRestoreSession"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/action_restore"
+                        android:textColor="@color/text_strong"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btnDismissRestore"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_dismiss_restore"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/text_secondary" />
+                </io.github.hooh24.tobira.ui.SwipeDismissLayout>
+            </LinearLayout>
+
+            <!-- Dims the page while the address bar is being edited; a tap on it ends editing (#10).
+                 Elevation keeps it above the restore banner (6dp) and below suggestions (8dp). -->
+            <View
+                android:id="@+id/addressBarScrim"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/scrim_address_bar"
+                android:elevation="7dp"
+                android:importantForAccessibility="no"
+                android:outlineProvider="none"
+                android:visibility="gone" />
+
+            <!-- Address bar suggestions, right next to the address bar (#4). -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/suggestionRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:background="?attr/themeBarElevated"
+                android:elevation="8dp"
+                android:overScrollMode="never"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:max="1000"
+            android:progress="0"
+            android:progressDrawable="@drawable/bg_progress_bar"
+            android:visibility="invisible" />
+
+        <!-- Find in page (#85); takes its height from the page, so it never covers a match. -->
+        <include
+            android:id="@+id/findBar"
+            layout="@layout/view_find_bar" />
+
+        <!-- For the tab bar beside the page (#102). -->
+        <LinearLayout
+            android:id="@+id/sideBar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal" />
+
+        <!-- For bars moved to the top (#107, #138). -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/themeBar"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:id="@+id/bottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/themeBar"
+            android:orientation="vertical">
+
+            <!-- Tab bar row: horizontal tabs + pinned "+" button; swiping up on it opens the tab list (#114).
+                 Moved elsewhere in code if the settings say so (#107). -->
+            <io.github.hooh24.tobira.ui.TabBarRow
+                android:id="@+id/tabBarRow"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tab_bar_height"
+                android:background="?attr/themeBar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/tabBarRecycler"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:overScrollMode="ifContentScrolls" />
+
+                <View
+                    android:id="@+id/tabBarNewTabLine"
+                    android:layout_width="@dimen/tab_bar_line"
+                    android:layout_height="match_parent"
+                    android:background="@color/border_subtle" />
+
+                <ImageButton
+                    android:id="@+id/btnNewTab"
+                    android:layout_width="@dimen/tab_bar_new_tab_width"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_icon_ripple"
+                    android:contentDescription="@string/cd_new_tab"
+                    android:padding="6dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_add"
+                    app:tint="@color/text_primary" />
+            </io.github.hooh24.tobira.ui.TabBarRow>
+
+            <View
+                android:id="@+id/addressLine"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/border_subtle" />
+
+            <!-- Swiping anywhere on it switches tabs (#77); the contents slide edge to edge. -->
+            <io.github.hooh24.tobira.ui.AddressBarLayout
+                android:id="@+id/addressBar"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="4dp">
+
+                <!-- URL field: site info (#35) or search engine (#104) | input | QR reader (#14, #35) or reload (#58). -->
+                <LinearLayout
+                    android:id="@+id/urlField"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_url_input"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Connection security of the page; hidden while editing and on the new tab page. -->
+                    <ImageButton
+                        android:id="@+id/btnSiteInfo"
+                        android:layout_width="30dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_site_info"
+                        android:focusable="false"
+                        android:paddingStart="9dp"
+                        android:paddingTop="9dp"
+                        android:paddingEnd="5dp"
+                        android:paddingBottom="9dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_lock"
+                        android:visibility="gone"
+                        app:tint="@color/text_secondary" />
+
+                    <!-- Search engine in use, in the same place while editing; holding it and sliding up or down switches it (#104). -->
+                    <io.github.hooh24.tobira.ui.EngineSwitcherView
+                        android:id="@+id/engineSwitcher"
+                        android:layout_width="38dp"
+                        android:layout_height="match_parent"
+                        android:focusable="false"
+                        android:visibility="gone" />
+
+                    <io.github.hooh24.tobira.ui.AddressBarEditText
+                        android:id="@+id/urlInput"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:ellipsize="end"
+                        android:hint="@string/url_hint"
+                        android:imeOptions="actionGo"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:saveEnabled="false"
+                        android:selectAllOnFocus="true"
+                        android:singleLine="true"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="13.5sp" />
+
+                    <!-- While editing, or from the start when the bar is empty (#35). -->
+                    <ImageButton
+                        android:id="@+id/btnQrScan"
+                        android:layout_width="34dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_qr_scan"
+                        android:focusable="false"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_qr_scan"
+                        android:visibility="gone"
+                        app:tint="@color/text_primary" />
+
+                    <!-- Reload / stop while a page is shown (#58); the QR button's slot otherwise. -->
+                    <ImageButton
+                        android:id="@+id/btnReload"
+                        android:layout_width="34dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:contentDescription="@string/cd_reload"
+                        android:focusable="false"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_refresh"
+                        android:visibility="gone"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnHome"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_ripple"
+                    android:contentDescription="@string/cd_home"
+                    android:padding="9dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_home"
+                    app:tint="@color/text_primary" />
+
+                <FrameLayout
+                    android:id="@+id/btnTabCount"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_ripple"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_tab_list"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/txtTabCount"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_tab_count_box"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <ImageButton
+                    android:id="@+id/btnMenu"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_icon_ripple"
+                    android:contentDescription="@string/cd_menu"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_menu"
+                    app:tint="@color/text_primary" />
+            </io.github.hooh24.tobira.ui.AddressBarLayout>
+        </LinearLayout>
+    </io.github.hooh24.tobira.ui.BrowserLayout>
+
+    <include
+        android:id="@+id/tabListSheet"
+        layout="@layout/sheet_tab_list" />
+
+    <io.github.hooh24.tobira.ui.FullscreenLayout
+        android:id="@+id/fullscreenContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/fullscreen_bg"
+        android:visibility="gone" />
+</FrameLayout>

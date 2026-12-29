@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Between the items in the ≡ menu and those that can be added (#173). -->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/menu_edit_separator_height"
+    android:background="@drawable/bg_menu_edit_separator"
+    android:importantForAccessibility="no" />
