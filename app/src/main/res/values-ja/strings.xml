@@ -426,6 +426,8 @@
     <string name="settings_use_pie_menu">長押しメニューをパイメニューで表示</string>
     <string name="settings_use_pie_menu_note">オフにすると一覧で表示します。項目と並び順は「パイメニュー」の設定のままです</string>
     <string name="settings_pull_to_refresh">ページ最上部から引いて再読み込み</string>
+    <string name="settings_right_edge_forward">画面右端からのスワイプで進む</string>
+    <string name="settings_right_edge_forward_note">ジェスチャーナビゲーション用。左端は「戻る」のままです。進むページがないときは何もしません</string>
     <string name="settings_video_skip">動画の左右をダブルタップで10秒スキップ</string>
     <string name="settings_video_skip_note">続けてタップするとさらに進み（戻り）ます。変更は次に開くページから反映されます</string>
     <string name="settings_tab_bar_height">タブバーの太さ</string>

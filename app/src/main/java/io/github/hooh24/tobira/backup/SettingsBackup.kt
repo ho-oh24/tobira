@@ -56,6 +56,7 @@ data class SettingsBackup(
     val displayMode: DisplayMode? = null,
     val pieMenuEnabled: Boolean? = null,
     val pullToRefresh: Boolean? = null,
+    val rightEdgeForward: Boolean? = null,
     val videoDoubleTapSkip: Boolean? = null,
     val tabBarHeight: Int? = null,
     val addressBarHeight: Int? = null,

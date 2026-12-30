@@ -60,6 +60,7 @@ class SettingsBackupFormatTest {
             tabBarHeight = 24,
             addressBarHeight = 72,
             screenOrientation = PageOrientation.LANDSCAPE,
+            rightEdgeForward = true,
             pieMenus = mapOf(
                 PieContext.LINK to SavedPieMenu(listOf("open_new_tab", "copy_link"), setOf("open_background", "an_extension_item")),
                 PieContext.IMAGE to SavedPieMenu(),
@@ -92,7 +93,7 @@ class SettingsBackupFormatTest {
             PieContext.entries.associateWith { SavedPieMenu(listOf("fresh"), setOf("fresh")) },
             homeButton = true, tabWidth = 148, confirmDownloads = true, displayMode = DisplayMode.DARK,
             pieMenuEnabled = true, pullToRefresh = true, videoDoubleTapSkip = true, tabBarHeight = 32, addressBarHeight = 44,
-            screenOrientation = PageOrientation.AUTO,
+            screenOrientation = PageOrientation.AUTO, rightEdgeForward = false,
         ),
         adLists = FilterLists.DEFAULTS + FilterLists.TRACKERS,
         searchLists = SearchResultFilter.DEFAULT_SUBSCRIPTIONS,
@@ -144,7 +145,7 @@ class SettingsBackupFormatTest {
         val settings = root.getJSONObject("settings")
         assertEquals(setOf("format", "version", "settings"), root.keyNames())
         assertEquals(
-            setOf("nightMode", "textZoom", "tabListCards", "tabListButton", "colorTheme", "backgroundPlayback", "tabBarPortrait", "tabBarLandscape", "addressBarPosition", "hideBarsOnScroll", "swipeInOpenedOrder", "homeButton", "tabWidth", "confirmDownloads", "displayMode", "pieMenuEnabled", "pullToRefresh", "videoDoubleTapSkip", "tabBarHeight", "addressBarHeight", "screenOrientation", "menu", "pieMenus", "home", "adBlock", "searchFilter", "searchEngines", "quickAccess", "bookmarks"),
+            setOf("nightMode", "textZoom", "tabListCards", "tabListButton", "colorTheme", "backgroundPlayback", "tabBarPortrait", "tabBarLandscape", "addressBarPosition", "hideBarsOnScroll", "swipeInOpenedOrder", "homeButton", "tabWidth", "confirmDownloads", "displayMode", "pieMenuEnabled", "pullToRefresh", "videoDoubleTapSkip", "tabBarHeight", "addressBarHeight", "screenOrientation", "rightEdgeForward", "menu", "pieMenus", "home", "adBlock", "searchFilter", "searchEngines", "quickAccess", "bookmarks"),
             settings.keyNames(),
         )
         val adBlock = settings.getJSONObject("adBlock")

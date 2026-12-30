@@ -95,6 +95,7 @@ class AppSettings(private val context: Context) : SettingsTarget<AppSettings.Sta
             tabBarHeight = state.prefs.tabBarHeight,
             addressBarHeight = state.prefs.addressBarHeight,
             screenOrientation = state.prefs.screenOrientation,
+            rightEdgeForward = state.prefs.rightEdgeForward,
         )
 
         fun merged(current: State, backup: SettingsBackup) = State(
@@ -130,6 +131,7 @@ class AppSettings(private val context: Context) : SettingsTarget<AppSettings.Sta
                 tabBarHeight = backup.tabBarHeight ?: current.prefs.tabBarHeight,
                 addressBarHeight = backup.addressBarHeight ?: current.prefs.addressBarHeight,
                 screenOrientation = backup.screenOrientation ?: current.prefs.screenOrientation,
+                rightEdgeForward = backup.rightEdgeForward ?: current.prefs.rightEdgeForward,
             ),
             adLists = FilterLists.fromBackup(current.adLists, backup.adBlockLists, backup.trackerBlockEnabled),
             searchLists = backup.searchFilterLists

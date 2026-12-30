@@ -46,6 +46,7 @@ data class PrefValues(
     val tabBarHeight: Int,
     val addressBarHeight: Int,
     val screenOrientation: PageOrientation,
+    val rightEdgeForward: Boolean,
 )
 
 class BrowserPrefs(context: Context) {
@@ -257,6 +258,13 @@ class BrowserPrefs(context: Context) {
             prefs.edit().putString(KEY_ORIENTATION, value.id).apply()
         }
 
+    /** The system's back gesture goes forward instead when it comes from the right edge (#172). */
+    var rightEdgeForward: Boolean
+        get() = prefs.getBoolean(KEY_RIGHT_EDGE_FORWARD, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_RIGHT_EDGE_FORWARD, value).apply()
+        }
+
     /** What is in each pie menu, and in what order (#121). */
     fun pieMenu(context: PieContext) = SavedPieMenu(
         order = idList(pieOrderKey(context)),
@@ -314,6 +322,7 @@ class BrowserPrefs(context: Context) {
         tabBarHeight = tabBarHeight,
         addressBarHeight = addressBarHeight,
         screenOrientation = screenOrientation,
+        rightEdgeForward = rightEdgeForward,
     )
 
     /** Writes all of [values] at once; false when they did not reach the disk. */
@@ -348,6 +357,7 @@ class BrowserPrefs(context: Context) {
         .putInt(KEY_TAB_BAR_HEIGHT, values.tabBarHeight)
         .putInt(KEY_ADDRESS_BAR_HEIGHT, values.addressBarHeight)
         .putString(KEY_ORIENTATION, values.screenOrientation.id)
+        .putBoolean(KEY_RIGHT_EDGE_FORWARD, values.rightEdgeForward)
         .apply { values.pieMenus.forEach { (context, menu) -> putPieMenu(context, menu) } }
         .commit()
 
@@ -389,5 +399,6 @@ class BrowserPrefs(context: Context) {
         private const val KEY_TAB_BAR_HEIGHT = "tab_bar_height"
         private const val KEY_ADDRESS_BAR_HEIGHT = "address_bar_height"
         private const val KEY_ORIENTATION = "screen_orientation"
+        private const val KEY_RIGHT_EDGE_FORWARD = "right_edge_forward"
     }
 }
