@@ -431,6 +431,8 @@
     <string name="settings_use_pie_menu">Pie menus for long presses</string>
     <string name="settings_use_pie_menu_note">When off, they are lists instead, with the items and order set under “Pie menu”</string>
     <string name="settings_pull_to_refresh">Pull down at the top of a page to reload</string>
+    <string name="settings_right_edge_forward">Swipe from the right edge to go forward</string>
+    <string name="settings_right_edge_forward_note">For gesture navigation. The left edge still goes back. Does nothing when there is no next page</string>
     <string name="settings_video_skip">Double-tap the sides of a video to skip 10 s</string>
     <string name="settings_video_skip_note">Keep tapping to skip further. A change applies from the next page you open</string>
     <string name="settings_tab_bar_height">Tab bar thickness</string>

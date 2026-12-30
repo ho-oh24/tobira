@@ -37,6 +37,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
@@ -1711,7 +1712,20 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(
             this,
             object : OnBackPressedCallback(true) {
+                private var fromRightEdge = false
+
+                /** Android 14+, for gestures only. */
+                override fun handleOnBackStarted(backEvent: BackEventCompat) {
+                    fromRightEdge = backEvent.swipeEdge == BackEventCompat.EDGE_RIGHT
+                }
+
+                override fun handleOnBackCancelled() {
+                    fromRightEdge = false
+                }
+
                 override fun handleOnBackPressed() {
+                    val forward = fromRightEdge && prefs.rightEdgeForward
+                    fromRightEdge = false
                     // Priority: fullscreen -> URL/search edit -> sheets -> find in page (#85)
                     // -> only the page on the screen (#163) -> WebView goBack -> close the tab (#21) -> exit.
                     if (customView != null) {
@@ -1739,6 +1753,11 @@ class MainActivity : AppCompatActivity() {
                         return
                     }
                     val activeWebView = activeTabOrNull()?.let { webViewManager.getLiveWebView(it.id) }
+                    // What lies over the page closes from either edge; only the page itself goes forward (#172).
+                    if (forward) {
+                        activeWebView?.takeIf { it.canGoForward() }?.goBackOrForward(1)
+                        return
+                    }
                     if (activeWebView != null && activeWebView.canGoBack()) {
                         activeWebView.goBack()
                         return

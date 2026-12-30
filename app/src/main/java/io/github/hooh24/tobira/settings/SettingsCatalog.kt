@@ -2,6 +2,7 @@ package io.github.hooh24.tobira.settings
 
 import android.app.Activity
 import android.content.Intent
+import android.os.Build
 import io.github.hooh24.tobira.R
 import io.github.hooh24.tobira.extension.Extensions
 import io.github.hooh24.tobira.i18n.AppLanguages
@@ -41,7 +42,7 @@ class SettingsCatalog(private val activity: Activity, onChanged: () -> Unit) {
         ),
         SettingGroup(
             R.string.settings_group_controls,
-            listOf(
+            listOfNotNull(
                 page(R.drawable.ic_address_bar, R.string.settings_bars, BarSettingsActivity::class.java),
                 Link(R.drawable.ic_menu, R.string.menu_edit_title) { BrowserMenuSheet(activity, prefs).showEditor() },
                 Toggle(
@@ -52,6 +53,13 @@ class SettingsCatalog(private val activity: Activity, onChanged: () -> Unit) {
                 ),
                 page(R.drawable.ic_pie_menu, R.string.settings_pie_menu, PieMenuSettingsActivity::class.java),
                 Toggle(R.drawable.ic_refresh, R.string.settings_pull_to_refresh, null, prefs::pullToRefresh),
+                // Older versions do not tell which edge the back gesture came from.
+                Toggle(
+                    R.drawable.ic_forward,
+                    R.string.settings_right_edge_forward,
+                    R.string.settings_right_edge_forward_note,
+                    prefs::rightEdgeForward,
+                ).takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE },
             ),
         ),
         SettingGroup(

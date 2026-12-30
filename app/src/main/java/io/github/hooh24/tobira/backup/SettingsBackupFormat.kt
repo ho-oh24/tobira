@@ -128,6 +128,7 @@ object SettingsBackupFormat {
         settings.putOpt("displayMode", b.displayMode?.id)
         settings.putOpt("pieMenuEnabled", b.pieMenuEnabled)
         settings.putOpt("pullToRefresh", b.pullToRefresh)
+        settings.putOpt("rightEdgeForward", b.rightEdgeForward)
         settings.putOpt("videoDoubleTapSkip", b.videoDoubleTapSkip)
         settings.putOpt("tabBarHeight", b.tabBarHeight)
         settings.putOpt("addressBarHeight", b.addressBarHeight)
@@ -265,6 +266,7 @@ object SettingsBackupFormat {
             displayMode = settings.value<String>("displayMode")?.let { DisplayMode.fromId(it) },
             pieMenuEnabled = settings.value<Boolean>("pieMenuEnabled"),
             pullToRefresh = settings.value<Boolean>("pullToRefresh"),
+            rightEdgeForward = settings.value<Boolean>("rightEdgeForward"),
             videoDoubleTapSkip = settings.value<Boolean>("videoDoubleTapSkip"),
             tabBarHeight = settings.barHeight("tabBarHeight", BarHeight.TAB_BAR),
             addressBarHeight = settings.barHeight("addressBarHeight", BarHeight.ADDRESS_BAR),
