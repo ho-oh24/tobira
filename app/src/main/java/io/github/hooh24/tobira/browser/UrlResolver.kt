@@ -14,6 +14,9 @@ object UrlResolver {
     private val LOCALHOST_REGEX = Regex("^localhost(:\\d+)?(/.*)?$", RegexOption.IGNORE_CASE)
     private val IPV4_REGEX = Regex("^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(:\\d+)?(/.*)?$")
     private val IPV6_REGEX = Regex("^\\[[0-9a-fA-F:]+](:\\d+)?(/.*)?$")
+    /** Ends at Japanese brackets and punctuation too; other non-ASCII characters can be in a path. */
+    private val WEB_URL_IN_TEXT = Regex("https?://[^\\s\u3000<>\"「」『』【】（）、。]+", RegexOption.IGNORE_CASE)
+    private const val TRAILING_PUNCTUATION = ".,;:!?'"
     private val DOMAIN_HOST_REGEX = Regex("^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+(?:[a-zA-Z]{2,63}|xn--[a-zA-Z0-9-]{2,59})$")
 
     /**
@@ -76,6 +79,28 @@ object UrlResolver {
         } else {
             buildSearchUrl(trimmed, searchTemplate)
         }
+    }
+
+    /**
+     * Text shared from another app (`ACTION_SEND`, #178): opens the first `http(s)` URL in it, as
+     * shopping apps etc. put the product name around the link. Without one, the text is handled
+     * like a query from another app.
+     */
+    fun resolveSharedText(text: String, searchTemplate: String = SEARCH_URL_TEMPLATE): String? =
+        WEB_URL_IN_TEXT.find(text)?.value?.let(::trimAfterUrl)
+            ?: resolveExternalSearchInput(text, searchTemplate)
+
+    /** Drops punctuation of the sentence around [url]; a `)` stays if it is opened in the URL. */
+    private fun trimAfterUrl(url: String): String {
+        var end = url.length
+        while (end > 0) {
+            val last = url[end - 1]
+            val unopened = last == ')' &&
+                url.substring(0, end).let { part -> part.count { it == ')' } > part.count { it == '(' } }
+            if (last !in TRAILING_PUNCTUATION && !unopened) break
+            end--
+        }
+        return url.substring(0, end)
     }
 
     fun buildSearchUrl(query: String, searchTemplate: String = SEARCH_URL_TEMPLATE): String =

@@ -150,6 +150,10 @@ object ExternalNavigator {
         }
     }
 
+    /** tobira takes shared text itself (#178), which is no use for what it shares. */
+    fun ownShareTargets(context: Context): Array<ComponentName> =
+        arrayOf(ComponentName(context, MainActivity::class.java))
+
     fun shareUrl(activity: Activity, url: String, title: String) {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
@@ -159,7 +163,8 @@ object ExternalNavigator {
             }
         }
         activity.startActivity(
-            Intent.createChooser(shareIntent, activity.getString(R.string.menu_share)),
+            Intent.createChooser(shareIntent, activity.getString(R.string.menu_share))
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, ownShareTargets(activity)),
         )
     }
 

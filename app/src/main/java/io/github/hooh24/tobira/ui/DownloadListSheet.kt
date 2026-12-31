@@ -27,6 +27,7 @@ import io.github.hooh24.tobira.R
 import io.github.hooh24.tobira.browser.AndroidMimeLookup
 import io.github.hooh24.tobira.browser.DownloadFiles
 import io.github.hooh24.tobira.browser.DownloadTracker
+import io.github.hooh24.tobira.browser.ExternalNavigator
 import io.github.hooh24.tobira.databinding.ItemDownloadBinding
 import io.github.hooh24.tobira.databinding.SheetDownloadsBinding
 import io.github.hooh24.tobira.model.DownloadRecord
@@ -144,7 +145,10 @@ class DownloadListSheet(private val context: Context) {
             .putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         send.clipData = ClipData.newRawUri(record.fileName, uri)
-        context.startActivity(Intent.createChooser(send, null))
+        context.startActivity(
+            Intent.createChooser(send, null)
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, ExternalNavigator.ownShareTargets(context)),
+        )
     }
 
     private fun withFile(record: DownloadRecord, action: (Uri) -> Unit) {
