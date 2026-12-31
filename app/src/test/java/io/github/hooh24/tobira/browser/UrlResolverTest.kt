@@ -52,6 +52,33 @@ class UrlResolverTest {
     }
 
     @Test
+    fun sharedTextOpensTheUrlInIt() {
+        val url = "https://amzn.asia/d/abc123"
+        listOf(
+            url,
+            "商品名 テスト 100個入り $url",
+            "商品名\n$url\n",
+            "商品名　$url　より",
+            "「商品名」（$url）",
+            "See $url.",
+            "(see $url).",
+        ).forEach { assertEquals(it, url, UrlResolver.resolveSharedText(it)) }
+        assertEquals("http://a.example/?x=1", UrlResolver.resolveSharedText("a http://a.example/?x=1 https://b.example"))
+        assertEquals(
+            "https://ja.wikipedia.org/wiki/扉_(曲)",
+            UrlResolver.resolveSharedText("https://ja.wikipedia.org/wiki/扉_(曲)"),
+        )
+    }
+
+    @Test
+    fun sharedTextWithoutUrlIsSearchedAndNeverRunsOtherSchemes() {
+        assertEquals("https://example.com", UrlResolver.resolveSharedText("example.com"))
+        assertTrue(UrlResolver.resolveSharedText("東京 天気")!!.startsWith("https://www.google.com/search?q="))
+        assertTrue(UrlResolver.resolveSharedText("javascript:alert(1)")!!.startsWith("https://www.google.com/search?q="))
+        assertNull(UrlResolver.resolveSharedText(" \n"))
+    }
+
+    @Test
     fun formatForAddressBarStripsHttpsUserInfoAndTrailingSlash() {
         assertEquals("example.com", UrlResolver.formatForAddressBar("https://example.com/"))
         assertEquals("example.com/a", UrlResolver.formatForAddressBar("https://example.com/a"))

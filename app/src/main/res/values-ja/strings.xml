@@ -354,6 +354,7 @@
     <string name="toast_qr_preparing">QRリーダーを準備中。少し待って再試行</string>
     <string name="toast_qr_failed">QRリーダーを起動できません</string>
     <string name="toast_open_html_failed">HTMLファイルを開けませんでした</string>
+    <string name="toast_shared_no_text">共有された内容にリンクや文字がありません</string>
     <string name="toast_picture_failed">画像を設定できませんでした</string>
     <string name="toast_bookmark_added">ブックマーク追加</string>
     <string name="toast_bookmark_removed">ブックマーク解除</string>

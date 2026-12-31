@@ -2750,7 +2750,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** URL to open for a VIEW link, or for another app's "ウェブで検索" (#37). */
+    /** URL to open for a VIEW link, another app's "ウェブで検索" (#37), or shared text (#178). */
     private fun extractIncomingUrl(intent: Intent?): String? {
         when (intent?.action) {
             Intent.ACTION_VIEW -> {
@@ -2769,6 +2769,15 @@ class MainActivity : AppCompatActivity() {
                 val query = intent.getStringExtra(SearchManager.QUERY) ?: return null
                 // Only http(s) URLs open directly; other schemes are searched as text.
                 return UrlResolver.resolveExternalSearchInput(query, searchConfig.defaultTemplate)
+            }
+            Intent.ACTION_SEND -> {
+                // Not getStringExtra: it returns null for styled text.
+                val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString().orEmpty()
+                return UrlResolver.resolveSharedText(text, searchConfig.defaultTemplate) ?: run {
+                    // Such as a text file.
+                    Toast.makeText(this, R.string.toast_shared_no_text, Toast.LENGTH_SHORT).show()
+                    null
+                }
             }
             else -> return null
         }

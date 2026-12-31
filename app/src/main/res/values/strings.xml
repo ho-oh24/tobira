@@ -359,6 +359,7 @@
     <string name="toast_qr_preparing">Getting the QR scanner ready. Try again in a moment</string>
     <string name="toast_qr_failed">Couldn\'t open the QR scanner</string>
     <string name="toast_open_html_failed">Couldn\'t open the HTML file</string>
+    <string name="toast_shared_no_text">No link or text was shared</string>
     <string name="toast_picture_failed">Couldn\'t set the image</string>
     <string name="toast_bookmark_added">Bookmark added</string>
     <string name="toast_bookmark_removed">Bookmark removed</string>
