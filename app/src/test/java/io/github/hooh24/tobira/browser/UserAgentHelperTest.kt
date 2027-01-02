@@ -1,5 +1,7 @@
 package io.github.hooh24.tobira.browser
 
+import androidx.webkit.UserAgentMetadata
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -25,5 +27,43 @@ class UserAgentHelperTest {
         val desktopUa = UserAgentHelper.buildDesktopUserAgent("CustomUA/1.0")
         assertTrue(desktopUa.contains("Chrome/"))
         assertTrue(desktopUa.contains("X11; Linux x86_64"))
+    }
+
+    @Test
+    fun desktopMetadataClearsMobileHintsAndPreservesBrands() {
+        val brand = UserAgentMetadata.BrandVersion.Builder()
+            .setBrand("Chromium")
+            .setMajorVersion("138")
+            .setFullVersion("138.0.7204.63")
+            .build()
+        val mobile = UserAgentMetadata.Builder()
+            .setBrandVersionList(listOf(brand))
+            .setFullVersion("138.0.7204.63")
+            .setPlatform("Android")
+            .setPlatformVersion("16.0.0")
+            .setModel("SH-51F")
+            .setArchitecture("arm")
+            .setBitness(64)
+            .setMobile(true)
+            .build()
+
+        val desktop = UserAgentHelper.buildDesktopUserAgentMetadata(mobile)
+
+        assertFalse(desktop.isMobile)
+        assertEquals("Linux", desktop.platform)
+        assertEquals("", desktop.platformVersion)
+        assertEquals("", desktop.model)
+        assertEquals("x86", desktop.architecture)
+        assertEquals(64, desktop.bitness)
+        assertFalse(desktop.isWow64)
+        assertEquals(listOf(brand), desktop.brandVersionList)
+        assertEquals("138.0.7204.63", desktop.fullVersion)
+    }
+
+    @Test
+    fun desktopViewportScriptSetsDesktopWidthInMainFrameOnly() {
+        assertTrue(DesktopViewportScript.SOURCE.contains("window !== window.top"))
+        assertTrue(DesktopViewportScript.SOURCE.contains(DesktopViewportScript.VIEWPORT_CONTENT))
+        assertTrue(DesktopViewportScript.SOURCE.contains("MutationObserver"))
     }
 }

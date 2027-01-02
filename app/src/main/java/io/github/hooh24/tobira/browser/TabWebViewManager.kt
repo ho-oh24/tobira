@@ -33,6 +33,7 @@ import android.webkit.WebViewClient
 import android.widget.EditText
 import android.widget.FrameLayout
 import androidx.webkit.ScriptHandler
+import androidx.webkit.UserAgentMetadata
 import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
@@ -125,12 +126,16 @@ class TabWebViewManager(
     /** Of the live tabs whose next pages will have [VideoTapScript]. */
     private val videoTapScripts = HashMap<String, ScriptHandler>()
 
+    /** Of the live tabs whose next pages will have [DesktopViewportScript]. */
+    private val desktopViewportScripts = HashMap<String, ScriptHandler>()
+
     /**
      * History of open tabs whose WebView was released, until it is restored or handed to
      * [stateStore] (#94). A tab that is live has no entry.
      */
     private val releasedStates = HashMap<String, Bundle>()
     private val defaultUserAgent: String by lazy { WebSettings.getDefaultUserAgent(activity) }
+    private var defaultUserAgentMetadata: UserAgentMetadata? = null
     private var activityResumed: Boolean = false
     private val searchResultFilter = SearchResultFilter.get(activity)
     private val textZoom = TextZoomController(textZoomPercent)
@@ -378,9 +383,12 @@ class TabWebViewManager(
     fun setDesktopMode(tab: TabState, enabled: Boolean) {
         tab.desktopMode = enabled
         val webView = liveWebViews[tab.id] ?: return
-        applyDesktopSettings(webView.settings, enabled)
-        if (tab.url.isNotBlank()) {
-            webView.reload()
+        applyDesktopSettings(webView, tab.id, enabled)
+        val reloadUrl = webView.url?.takeIf { it.isNotBlank() && it != HOME_PAGE_URL }
+            ?: tab.url.takeIf { it.isNotBlank() }
+        if (reloadUrl != null) {
+            (webView as? TobiraWebView)?.pageDrawn = false
+            webView.loadUrl(reloadUrl)
         }
     }
 
@@ -507,6 +515,7 @@ class TabWebViewManager(
             sitePermissions.endPage(it.id)
             media.forgetTab(it.id)
             videoTapScripts.remove(it.id)
+            desktopViewportScripts.remove(it.id)
         }
         webView.stopLoading()
         webView.onPause()
@@ -545,7 +554,7 @@ class TabWebViewManager(
         settings.mediaPlaybackRequiresUserGesture = false
 
         textZoom.init(settings)
-        applyDesktopSettings(settings, tab.desktopMode)
+        applyDesktopSettings(webView, tab.id, tab.desktopMode)
         applyNightModeSettings(settings, nightModeEnabled)
         BackForwardCache.enable(webView)
 
@@ -597,17 +606,39 @@ class TabWebViewManager(
         }
     }
 
-    private fun applyDesktopSettings(settings: WebSettings, desktopMode: Boolean) {
+    private fun applyDesktopSettings(webView: WebView, tabId: String, desktopMode: Boolean) {
+        val settings = webView.settings
         settings.userAgentString = if (desktopMode) {
             UserAgentHelper.buildDesktopUserAgent(defaultUserAgent)
         } else {
             defaultUserAgent
+        }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.USER_AGENT_METADATA)) {
+            val baseMetadata = defaultUserAgentMetadata
+                ?: WebSettingsCompat.getUserAgentMetadata(settings).also { defaultUserAgentMetadata = it }
+            val targetMetadata = if (desktopMode) {
+                UserAgentHelper.buildDesktopUserAgentMetadata(baseMetadata)
+            } else {
+                baseMetadata
+            }
+            WebSettingsCompat.setUserAgentMetadata(settings, targetMetadata)
         }
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = desktopMode
         settings.setSupportZoom(true)
         settings.builtInZoomControls = true
         settings.displayZoomControls = false
+        placeDesktopViewportScript(webView, tabId, desktopMode)
+    }
+
+    private fun placeDesktopViewportScript(webView: WebView, tabId: String, desktopMode: Boolean) {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+        if (!desktopMode) {
+            desktopViewportScripts.remove(tabId)?.remove()
+        } else if (tabId !in desktopViewportScripts) {
+            desktopViewportScripts[tabId] =
+                WebViewCompat.addDocumentStartJavaScript(webView, DesktopViewportScript.SOURCE, setOf("*"))
+        }
     }
 
     private fun applyNightModeSettings(settings: WebSettings, enabled: Boolean) {
@@ -794,6 +825,7 @@ class TabWebViewManager(
         /** Early enough that ad slots are hidden before they are noticed (#91). */
         override fun onPageCommitVisible(view: WebView, url: String?) {
             (view as? TobiraWebView)?.pageDrawn = true
+            if (tab.desktopMode) view.evaluateJavascript(DesktopViewportScript.SOURCE, null)
             finishIfRestored(view, url)
             val css = requestFilter.cosmeticCss(url) ?: return
             CosmeticStyle.apply(view, url ?: return, css)
@@ -816,6 +848,7 @@ class TabWebViewManager(
         override fun onPageFinished(view: WebView, url: String?) {
             finishedLoad = pageLoad
             view.evaluateJavascript(MARK_FINISHED_JS, null)
+            if (tab.desktopMode) view.evaluateJavascript(DesktopViewportScript.SOURCE, null)
             applyMainFrameUrl(url)
             (view as? TobiraWebView)?.pageDrawn = true
             applyTitle(view.title)
